@@ -140,6 +140,9 @@
       document.querySelectorAll("[data-navlink]").forEach(function (a) { a.style.color = a.dataset.navlink === cur ? "#FF6B5E" : "#8A93A3"; });
     };
     window.addEventListener("scroll", onScroll); onScroll();
+    // on narrow screens the nav pill scrolls sideways: bring the current page's link into view
+    var pill = document.querySelector(".nav-pill"), current = document.querySelector(".nav-link.is-current");
+    if (pill && current && pill.scrollWidth > pill.clientWidth) pill.scrollLeft = Math.max(0, current.offsetLeft - pill.clientWidth / 2 + current.offsetWidth / 2);
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
       var id = a.getAttribute("href").slice(1); if (!id) return;
       a.addEventListener("click", function (e) { e.preventDefault(); scrollToId(id); });
@@ -160,7 +163,7 @@
   function scrollToId(id) {
     // off the home page (e.g. /mlops) the section lives on "/", so go there instead
     if (!document.getElementById(id)) { window.location.href = "/#" + id; return; }
-    var m = { hero: "The Kumar Cut", work: "The Work", experience: "The Record", skills: "The Toolkit", achievements: "Roll Credits", contact: "Final Scene", top: "MLOps", projects: "The Pipeline", stack: "The Stack", hire: "Final Scene" };
+    var m = { hero: "The Kumar Cut", explore: "Scene Select", achievements: "Roll Credits", contact: "Final Scene", top: "Top", projects: "The Pipeline", stack: "The Stack", hire: "Final Scene" };
     cutTo(id, m[id] || id);
   }
 
@@ -248,20 +251,21 @@
 
   /* ---------- SCENE SELECT command palette ---------- */
   function initPalette() {
-    var onMlops = window.location.pathname.indexOf("/mlops") === 0;
+    var here = window.location.pathname.replace(/\/+$/, "") || "/";
+    var page = function (label, href, cut) { return { label: label, hint: "page", href: href, act: function () { goPage(href, cut); } }; };
     var cmds = [
-      onMlops ? { label: "Back to Portfolio", hint: "page", act: function () { goPage("/", "PORTFOLIO"); } }
-              : { label: "MLOps Projects", hint: "page", act: function () { goPage("/mlops", "MLOPS"); } },
-      { label: "Scene 01 · The Work", hint: "jump", act: function () { scrollToId("work"); } },
-      { label: "Scene 02 · The Record", hint: "jump", act: function () { scrollToId("experience"); } },
-      { label: "Scene 03 · The Toolkit", hint: "jump", act: function () { scrollToId("skills"); } },
-      { label: "Roll Credits", hint: "jump", act: function () { scrollToId("achievements"); } },
-      { label: "Final Scene · Contact", hint: "jump", act: function () { scrollToId("contact"); } },
+      page("Home", "/", "HOME"),
+      page("MLOps Projects", "/mlops", "MLOPS"),
+      page("Experience", "/experience", "EXPERIENCE"),
+      page("Projects", "/projects", "PROJECTS"),
+      page("Skills", "/skills", "SKILLS"),
+      page("Education", "/education", "EDUCATION"),
+      { label: "Contact", hint: "jump", act: function () { scrollToId("contact"); } },
       { label: "Open COMMS", hint: "action", act: function () { openChat(); } },
       { label: "Email Srujan", hint: "contact", act: function () { window.location.href = "mailto:srujansrutha01@gmail.com"; } },
       { label: "GitHub", hint: "link", act: function () { window.open("https://github.com/srujansrutha", "_blank"); } },
       { label: "LinkedIn", hint: "link", act: function () { window.open("https://linkedin.com/in/srujan-vishwakarma", "_blank"); } }
-    ];
+    ].filter(function (c) { return c.href !== here; });   // no point offering the page you're on
     var ov = document.querySelector("[data-palette-overlay]"), list = document.querySelector("[data-palette-list]"), input = document.querySelector("[data-palette-input]");
     if (!ov) return;
     var sel = 0, filtered = cmds.slice();

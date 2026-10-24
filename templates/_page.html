@@ -1,0 +1,63 @@
+{#- Layout for the inner pages (experience / projects / skills / education).
+    Context: profile, active (slug of this page); global: site_pages, static_url. -#}
+{%- set ns = namespace(idx=0, prev=None, next=None) -%}
+{%- for pg in site_pages -%}
+  {%- if pg.slug == active -%}
+    {%- set ns.idx = loop.index -%}
+    {%- if not loop.first %}{% set ns.prev = site_pages[loop.index0 - 1] %}{% endif -%}
+    {%- if not loop.last %}{% set ns.next = site_pages[loop.index0 + 1] %}{% endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set page = site_pages[ns.idx - 1] -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} — {{ profile.name }}</title>
+<meta name="description" content="{% block description %}{{ page.blurb }}{% endblock %}">
+<meta name="author" content="{{ profile.name }}">
+<meta property="og:title" content="{{ page.title }} — {{ profile.name }}">
+<meta property="og:description" content="{{ page.blurb }}">
+<meta property="og:type" content="website">
+{% include "_head.html" %}
+</head>
+<body>
+
+{% include "_overlays.html" %}
+{% with base="/" %}{% include "_nav.html" %}{% endwith %}
+
+<section id="top" class="ml-hero pg-hero">
+  <div class="ml-wrap">
+    <div class="ml-eyebrow" data-reveal="true"><i></i>SCENE 0{{ ns.idx }} · {{ page.scene }}</div>
+    <h1 class="ml-h1" data-reveal="true">{% block heading %}{{ page.title }}.{% endblock %}</h1>
+    <p class="ml-lede" data-reveal="true">{% block lede %}{{ page.blurb }}{% endblock %}</p>
+    {% block hero_extra %}{% endblock %}
+  </div>
+</section>
+
+{% block content %}{% endblock %}
+
+<section class="ml-sec pg-pager-sec" aria-label="More scenes">
+  <div class="pg-pager" data-reveal="true">
+    {% if ns.prev %}
+    <a href="{{ ns.prev.href }}" data-cut-page="{{ ns.prev.cut }}"><span class="pg-pager__k">← PREVIOUS SCENE</span><span class="pg-pager__t">{{ ns.prev.title }}</span></a>
+    {% else %}
+    <a href="/" data-cut-page="HOME"><span class="pg-pager__k">← BACK TO</span><span class="pg-pager__t">Home</span></a>
+    {% endif %}
+    {% if ns.next %}
+    <a class="pg-pager__next" href="{{ ns.next.href }}" data-cut-page="{{ ns.next.cut }}"><span class="pg-pager__k">NEXT SCENE →</span><span class="pg-pager__t">{{ ns.next.title }}</span></a>
+    {% else %}
+    <a class="pg-pager__next" href="/#contact"><span class="pg-pager__k">FINAL SCENE →</span><span class="pg-pager__t">Contact</span></a>
+    {% endif %}
+  </div>
+</section>
+
+{% include "_footer.html" %}
+
+{% include "_widgets.html" %}
+
+<script src="{{ static_url('js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

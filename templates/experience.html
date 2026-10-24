@@ -1,0 +1,41 @@
+{% extends "_page.html" %}
+
+{% block heading %}Experience.{% endblock %}
+{% block lede %}AI Engineer with 1+ year building and deploying production LLM and Generative AI systems: RAG pipelines, multi-agent workflows, MCP integrations and fine-tuned vision-language models.{% endblock %}
+
+{% block hero_extra %}
+<div class="pg-meta" data-reveal="true">
+  <span><b>{{ profile.experience | length }}</b> ROLES</span>
+  <span><b>1+</b> YEAR IN PRODUCTION AI</span>
+  <span>{{ profile.location | upper }}</span>
+</div>
+{% endblock %}
+
+{% block content %}
+<section id="roles" class="ml-sec" style="padding-top:70px;">
+  <div class="ml-wrap">
+    <div class="xp">
+      {% for e in profile.experience %}
+      <div class="xp__item" data-reveal="true">
+        <span class="xp__dot" aria-hidden="true"></span>
+        <article class="xp__card{% if e.is_current %} is-live{% endif %}">
+          <div class="xp__head">
+            <div>
+              <div class="xp__frame">FRAME {{ "%02d" | format(loop.index) }}</div>
+              <h2 class="xp__co">{{ e.company }} <span>· {{ e.location }}</span></h2>
+              <div class="xp__role">{{ e.role }}</div>
+            </div>
+            <div class="xp__when">
+              <span>{{ e.period }}</span>
+              {% if e.is_current %}<span class="xp__live">● LIVE</span>{% endif %}
+            </div>
+          </div>
+          <ul class="ml-ul">{% for h in e.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+          <div class="ml-stack">{% for t in e.tech_tags %}<span>{{ t }}</span>{% endfor %}</div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

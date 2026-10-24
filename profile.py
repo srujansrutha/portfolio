@@ -130,7 +130,7 @@ PROFILE_DATA = {
             "highlights": [
                 "Fine-tuned a vision-language model (Qwen3-VL) with QLoRA on ~340K products (1M+ images) for apparel and footwear attribute classification, reaching 98% accuracy on a held-out evaluation set, and integrated it into the ETL labeling workflow.",
                 "Built and deployed an MCP-powered LLM analytics agent, integrating the fashion-analytics data layer through an MCP server so business stakeholders can query datasets in natural language.",
-                "Migrated data workflows from MongoDB to ClickHouse, cutting analytical query time from ~6-7 s to ~1-2 s.",
+                "Migrated data workflows from MongoDB to ClickHouse, cutting analytical query time from ~6–7 s to ~1–2 s.",
                 "Automated large-scale web scraping and ETL pipelines covering 230 brands (130 apparel, 70 footwear, 30 marketplace) across structured and unstructured data."
             ],
             "tech_tags": ["Qwen3-VL", "QLoRA", "ClickHouse", "MCP", "ETL", "Web Scraping", "Python"]
@@ -168,6 +168,70 @@ PROFILE_DATA = {
         "period": "2021 – 2025",
         "cgpa": "9.03"
     },
+    # Newest first. Years for 10th / 12th were not provided, so none are shown.
+    "education_history": [
+        {
+            "level": "B.E.",
+            "level_long": "Bachelor of Engineering",
+            "program": "Artificial Intelligence & Data Science",
+            "program_detail": None,
+            "institution": "CMR Institute of Technology (CMRIT)",
+            "location": "Bangalore, Karnataka",
+            "period": "2021 – 2025",
+            "score": "9.03",
+            "decimals": 2,
+            "unit": "CGPA",
+            "out_of": "/10",
+            "pct": 90.3,
+        },
+        {
+            "level": "12th · PU",
+            "level_long": "Pre-University (12th)",
+            "program": "PCMB",
+            "program_detail": "Physics, Chemistry, Mathematics, Biology",
+            "institution": "Parivarthana PU College",
+            "location": None,
+            "period": None,
+            "score": "95.6",
+            "decimals": 1,
+            "unit": "%",
+            "out_of": "",
+            "pct": 95.6,
+        },
+        {
+            "level": "10th",
+            "level_long": "Secondary School (10th)",
+            "program": "Science",
+            "program_detail": None,
+            "institution": "Gurudeva School",
+            "location": "Kotturu, Vijayanagara, Karnataka",
+            "period": None,
+            "score": "92.32",
+            "decimals": 2,
+            "unit": "%",
+            "out_of": "",
+            "pct": 92.32,
+        },
+    ],
+    # Skill groups exactly as on the resume.
+    "skill_groups": [
+        {"name": "Generative AI", "items": ["LLMs", "RAG", "Embeddings", "Vector Search", "Agentic AI", "Multi-Agent Systems",
+                                            "MCP (Model Context Protocol)", "Prompt Engineering", "LLM Evaluation", "Guardrails", "OpenAI API"]},
+        {"name": "Fine-Tuning & ML", "items": ["LLM & VLM Fine-Tuning (LoRA, QLoRA)", "Machine Learning", "Deep Learning", "NLP", "Computer Vision"]},
+        {"name": "Frameworks", "items": ["LangChain", "LangGraph", "CrewAI", "Hugging Face", "PyTorch", "TensorFlow", "scikit-learn", "Pandas", "NumPy"]},
+        {"name": "Backend & Deployment", "items": ["Python", "SQL", "FastAPI (REST APIs)", "Microservices", "Docker", "CI/CD (GitHub Actions)",
+                                                   "Apache Airflow", "Git", "Rapid Prototyping"]},
+        {"name": "Cloud & Data", "items": ["AWS (Bedrock, SageMaker, EC2, S3)", "GCP", "Qdrant", "Pinecone", "Redis", "ClickHouse", "MongoDB",
+                                           "MySQL", "Ollama", "N8N", "ComfyUI", "Web Scraping"]},
+    ],
+    # Self-assessed levels (carried over from the portfolio's original toolkit section).
+    "skill_levels": [
+        {"name": "Gen AI & LLMs", "value": 95},
+        {"name": "RAG & Vector", "value": 92},
+        {"name": "Vision & Multimodal", "value": 88},
+        {"name": "Cloud MLOps", "value": 85},
+        {"name": "Data Engineering", "value": 90},
+    ],
     "projects": [
         {
             "id": "agentic-rag",
@@ -223,7 +287,7 @@ PROFILE_DATA = {
             "tech_stack": ["MCP", "ClickHouse", "MongoDB", "Python", "Qwen3-VL"],
             "features": [
                 "Integrated the fashion-analytics data layer through an MCP server for LLM context retrieval.",
-                "Migrated MongoDB workflows to ClickHouse, cutting analytical query time from ~6-7 s to ~1-2 s.",
+                "Migrated MongoDB workflows to ClickHouse, cutting analytical query time from ~6–7 s to ~1–2 s.",
                 "Fine-tuned Qwen3-VL with QLoRA for attribute labeling: 98% accuracy on a held-out evaluation set."
             ],
             "github": None,
@@ -434,6 +498,19 @@ MLOPS_DATA = {
 for _stage in MLOPS_DATA["stages"]:
     _stage["count"] = sum(1 for _p in MLOPS_DATA["projects"] if _stage["id"] in _p["stages"])
 
+# Dedicated pages, in nav / reading order.
+SITE_PAGES = [
+    {"slug": "experience", "title": "Experience", "href": "/experience", "cut": "EXPERIENCE", "scene": "The Record",
+     "blurb": "3 roles across TrendGully, Ellucian and CSIR4PI (NAL)."},
+    {"slug": "projects", "title": "Projects", "href": "/projects", "cut": "PROJECTS", "scene": "The Work",
+     "blurb": "4 AI systems: agentic RAG, computer vision, MCP analytics and cloud cost."},
+    {"slug": "skills", "title": "Skills", "href": "/skills", "cut": "SKILLS", "scene": "The Toolkit",
+     "blurb": "GenAI, fine-tuning, frameworks, deployment, cloud and data."},
+    {"slug": "education", "title": "Education", "href": "/education", "cut": "EDUCATION", "scene": "The Syllabus",
+     "blurb": "B.E. AI & Data Science (9.03 CGPA), PU 95.6%, 10th 92.32%."},
+]
+templates.env.globals["site_pages"] = SITE_PAGES
+
 try:
     from pydantic import EmailStr
 except ImportError:
@@ -462,6 +539,34 @@ async def read_root(request: Request):
 async def read_mlops(request: Request):
     """Serves the MLOps projects page."""
     return templates.TemplateResponse(request=request, name="mlops.html", context={"profile": PROFILE_DATA, "mlops": MLOPS_DATA})
+
+def _page(request: Request, slug: str):
+    return templates.TemplateResponse(request=request, name=f"{slug}.html", context={"profile": PROFILE_DATA, "active": slug})
+
+@app.get("/experience", response_class=HTMLResponse)
+async def read_experience(request: Request):
+    """Experience page (roles from the resume)."""
+    return _page(request, "experience")
+
+@app.get("/projects", response_class=HTMLResponse)
+async def read_projects(request: Request):
+    """Projects page (case files)."""
+    return _page(request, "projects")
+
+@app.get("/skills", response_class=HTMLResponse)
+async def read_skills(request: Request):
+    """Skills page (resume skill groups + levels)."""
+    return _page(request, "skills")
+
+@app.get("/education", response_class=HTMLResponse)
+async def read_education(request: Request):
+    """Education page (B.E., PU, 10th)."""
+    return _page(request, "education")
+
+@app.get("/api/education")
+async def get_education():
+    """Returns the full education history (newest first)."""
+    return JSONResponse(content=PROFILE_DATA["education_history"])
 
 @app.get("/api/profile")
 async def get_profile_json():
@@ -505,11 +610,11 @@ def _keyword_reply(msg: str) -> str:
     if any(k in msg for k in ["mlops", "ci/cd", "devops", "production ml"]):
         reply = (
             "Srujan's MLOps work spans the whole ML lifecycle: scraping + ETL for 230 brands and a MongoDB to ClickHouse migration "
-            "(queries ~6-7 s to ~1-2 s), Qwen3-VL QLoRA fine-tuning at 98% held-out accuracy, an MCP analytics agent in production, "
+            "(queries ~6–7 s to ~1–2 s), Qwen3-VL QLoRA fine-tuning at 98% held-out accuracy, an MCP analytics agent in production, "
             "AWS SageMaker cost optimization (-20% cost), and open-source repos with GitHub Actions CI, Docker Compose and automated tests. "
             "See the full breakdown at /mlops."
         )
-    elif any(k in msg for k in ["hello", "hi", "hey", "who are you"]):
+    elif re.search(r"\b(hello|hi|hey)\b", msg) or "who are you" in msg:   # whole words: "his" is not "hi"
         reply = (
             "Greetings! I am Srujan's Portfolio AI Assistant. "
             "Srujan is an AI Engineer specializing in Generative AI, LLMs, RAG, Agentic AI, MCP, and VLM fine-tuning. "
@@ -525,7 +630,7 @@ def _keyword_reply(msg: str) -> str:
         reply = (
             "At TrendGully (Junior AI Engineer), Srujan fine-tuned Qwen3-VL with QLoRA on ~340K products (1M+ images) for apparel "
             "and footwear attribute classification, reaching 98% accuracy on a held-out set. He also migrated analytics from MongoDB "
-            "to ClickHouse (~6-7 s to ~1-2 s queries) and built an MCP-powered LLM analytics agent."
+            "to ClickHouse (~6–7 s to ~1–2 s queries) and built an MCP-powered LLM analytics agent."
         )
     elif any(k in msg for k in ["ellucian", "aws", "cost", "cloud", "sagemaker"]):
         reply = (
@@ -545,10 +650,11 @@ def _keyword_reply(msg: str) -> str:
             "• GenAI: RAG, Agentic AI, Multi-Agent Systems, LoRA/QLoRA fine-tuning, Vector Search, MCP\n"
             "• Databases & MLOps: ClickHouse, Qdrant, Redis, MongoDB, AWS (SageMaker, Bedrock), Docker, GitHub Actions"
         )
-    elif any(k in msg for k in ["cgpa", "college", "education", "cmr"]):
+    elif any(k in msg for k in ["cgpa", "college", "education", "cmr", "school", "10th", "12th", "puc"]):
         reply = (
-            "Srujan graduated with a B.E. in Artificial Intelligence & Data Science from CMR Institute of Technology, Bangalore (2021-2025) "
-            "achieving a stellar CGPA of 9.03 / 10!"
+            "Srujan graduated with a B.E. in Artificial Intelligence & Data Science from CMR Institute of Technology (CMRIT), Bangalore "
+            "(2021-2025) with a CGPA of 9.03 / 10. Before that he scored 95.6% in PU (PCMB) at Parivarthana PU College and 92.32% in "
+            "10th at Gurudeva School, Kotturu. Details at /education."
         )
     elif any(k in msg for k in ["contact", "email", "phone", "hire"]):
         reply = (
@@ -583,7 +689,9 @@ async def ai_chat_assistant(query: ChatQuery):
                 f"recruiter questions about him warmly and concisely (2-4 sentences), in third person. "
                 f"Summary: {PROFILE_DATA['summary']} Specialization: {PROFILE_DATA['specialization']}. "
                 f"Education: {PROFILE_DATA['education']['degree']} at {PROFILE_DATA['education']['institution']} "
-                f"({PROFILE_DATA['education']['period']}), CGPA {PROFILE_DATA['education']['cgpa']}. "
+                f"({PROFILE_DATA['education']['period']}), CGPA {PROFILE_DATA['education']['cgpa']}; "
+                + "; ".join(f"{e['level_long']}: {e['institution']}, {e['program']}, {e['score']}{e['unit']}" for e in PROFILE_DATA['education_history'][1:])
+                + ". "
                 f"Contact: {PROFILE_DATA['email']}, {PROFILE_DATA['phone']}. Experience: "
                 + " | ".join(f"{e['company']} - {e['role']} ({e['period']})" for e in PROFILE_DATA['experience'])
                 + ". Projects: "
