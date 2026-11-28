@@ -1,138 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ profile.name }} — {{ profile.title }} · The Kumar Cut</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ profile.name }} &middot; {{ profile.title }}</title>
 <meta name="description" content="{{ profile.summary }}">
-<meta name="keywords" content="AI Engineer, ML Engineer, Generative AI, LangGraph, RAG, Vision Language Models, ClickHouse, FastAPI, PyTorch, AWS MLOps, MLOps, CI/CD, Docker, {{ profile.location }}">
-<meta name="author" content="{{ profile.name }}">
-<meta property="og:title" content="{{ profile.name }} — {{ profile.title }}">
-<meta property="og:description" content="{{ profile.specialization }}">
-<meta property="og:type" content="website">
-{% include "_head.html" %}
+<meta property="og:title" content="{{ profile.name }} - {{ profile.title }}">
+<meta property="og:description" content="Fine-tuned a vision-language model to 98% accuracy, built LLM agents on MCP, and run scraping and ETL over 230 brands.">
+<meta name="theme-color" content="#ECEEE9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312161B'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%232340F5' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ static_url('css/site.css') }}">
 </head>
 <body>
-
-{% include "_overlays.html" %}
-
-{% include "_nav.html" %}
-
-<section id="hero" style="position:relative;min-height:100vh;overflow:hidden;background:#000;">
-  <!-- Hero loop: "Tunnels made of forms with lines of red light" via Mixkit (Mixkit Stock Video Free License). Slowed 2x, seamless 6.7 s loop. -->
-  <video id="hero-video" src="{{ static_url('hero.mp4') }}" poster="{{ static_url('hero-poster.jpg') }}" autoplay muted loop playsinline preload="auto" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(0.92) contrast(1.05);"></video>
-  <div style="position:absolute;inset:0;background:radial-gradient(95% 90% at 50% 45%, transparent 28%, rgba(0,0,0,0.88) 100%);pointer-events:none;"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.6) 78%, rgba(0,0,0,0.97) 100%);pointer-events:none;"></div>
-  <div style="position:absolute;inset:0;background:radial-gradient(52% 40% at 50% 47%, rgba(0,0,0,0.55), transparent 78%);pointer-events:none;"></div>
-
-  <div style="position:absolute;top:96px;left:44px;z-index:4;display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2px;color:#FF2E3A;">
-    <div style="display:flex;align-items:center;gap:9px;"><span style="width:9px;height:9px;border-radius:50%;background:#FF2E3A;box-shadow:0 0 12px #FF2E3A;animation:pfblink 1s infinite;"></span>● REC · SP</div>
-    <button type="button" data-hero-toggle="true" aria-label="Pause background video" style="all:unset;cursor:pointer;color:#8a92a0;font-size:11px;letter-spacing:2px;transition:color 0.2s;" onmouseover="this.style.color='#EDEFF2'" onmouseout="this.style.color='#8a92a0'">▶ PLAY ▮▮</button>
-  </div>
-  <div style="position:absolute;top:96px;right:44px;z-index:4;text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;color:#EDEFF2;"><div data-timecode="true">00:00:00:00</div><div style="color:#8a92a0;font-size:11px;margin-top:6px;">ELAPSED · REC</div></div>
-
-  <div style="position:relative;z-index:3;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 28px 96px;gap:24px;">
-    <div data-reveal="true" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:#FF2E3A;">J Srujan Vishwakarma · AI Generalist</div>
-    <h1 data-reveal="true" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(40px,6.6vw,78px);line-height:0.92;font-weight:700;letter-spacing:-0.03em;text-transform:uppercase;margin:0;color:#F5F8FC;max-width:15ch;text-shadow:3px 0 rgba(22,210,224,0.4),-3px 0 rgba(255,46,58,0.45),0 6px 44px rgba(0,0,0,0.92);">Pushing the limits of <span style="color:#FF2E3A;">AI development</span></h1>
-    <div data-reveal="true" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;">
-      <a href="/mlops" data-cut-page="MLOPS" data-magnetic="true" style="display:inline-flex;align-items:center;gap:9px;background:#FF2E3A;color:#fff;font-weight:700;font-size:14px;padding:14px 24px;font-family:'JetBrains Mono',monospace;letter-spacing:1px;">▶ MLOPS PROJECTS</a>
-      <button data-open-chat="true" data-magnetic="true" style="cursor:pointer;display:inline-flex;align-items:center;gap:9px;color:#EDEFF2;font-size:14px;padding:14px 24px;border:1px solid rgba(255,255,255,0.24);background:rgba(0,0,0,0.35);font-family:'JetBrains Mono',monospace;letter-spacing:1px;font-weight:700;">● OPEN COMMS</button>
+<div class="progress" aria-hidden="true"></div>
+<a class="sr" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Srujan<i>.</i></a>
+    <div class="links">
+      <a href="#craft">How I work</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
+      <a href="#" class="chat-open" data-open-chat>Ask COMMS <kbd>/</kbd></a>
     </div>
   </div>
+</nav>
+<main id="main">
 
-  <div style="position:absolute;left:44px;bottom:38px;z-index:4;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:#8a92a0;">THE KUMAR CUT · srujan.ai</div>
-  <div style="position:absolute;left:50%;bottom:32px;transform:translateX(-50%);z-index:4;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:2px;color:#6a7280;">SCROLL ↓</div>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span class="rv" style="--i:0">J Srujan</span><span class="rv" style="--i:1">Vishwakarma</span></h1>
+      <p class="sub rv" style="--i:2"><b>{{ profile.title }}</b> in {{ profile.location.split(',')[0] }}. {{ profile.specialization.replace(' | ', ', ') }}.</p>
+      <p class="lede rv" style="--i:3">{{ profile.summary }}</p>
+      <div class="cta rv" style="--i:4">
+        <a class="btn fill" href="#work" data-magnet>See the work</a>
+        <a class="btn" href="#" data-open-chat data-magnet>Ask COMMS about me</a>
+      </div>
+      <div class="facts rv" style="--i:5">
+        <div><b data-count="98" data-suffix="%">98%</b>VLM labelling accuracy</div>
+        <div><b data-count="230">230</b>brands in my pipelines</div>
+        <div><b data-count="1" data-suffix="M+">1M+</b>images trained on</div>
+      </div>
+    </div>
+
+    <div class="frame" id="frame" aria-label="An illustrated portrait of Srujan, labelled the way his models label products">
+      <svg class="scene" viewBox="0 0 400 500" aria-hidden="true">
+        <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#CBD0C9"/></pattern></defs>
+        <rect width="400" height="500" fill="url(#dots)"/>
+        <path d="M60 500C60 420 125 385 200 385S340 420 340 500Z" fill="#12161B"/>
+        <rect x="181" y="325" width="38" height="66" fill="#A8704F"/>
+        <ellipse cx="139" cy="272" rx="9" ry="16" fill="#B9805E"/><ellipse cx="261" cy="272" rx="9" ry="16" fill="#B9805E"/>
+        <ellipse cx="200" cy="268" rx="62" ry="74" fill="#C58B6B"/>
+        <path d="M136 262C130 192 170 164 204 166C246 168 270 196 264 262C246 224 214 214 136 262Z" fill="#171B20"/>
+        <ellipse cx="177" cy="276" rx="10" ry="8" fill="#fff"/><ellipse cx="223" cy="276" rx="10" ry="8" fill="#fff"/>
+        <circle class="eye" id="eyeL" cx="177" cy="276" r="4.6" fill="#12161B"/><circle class="eye" id="eyeR" cx="223" cy="276" r="4.6" fill="#12161B"/>
+        <path d="M163 258Q177 251 191 257M209 257Q223 251 237 258" stroke="#171B20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M180 312Q200 328 220 312" stroke="#7A4A33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <rect x="92" y="398" width="216" height="110" rx="7" fill="#1E2531"/>
+        <rect x="100" y="406" width="200" height="94" fill="#0E1218"/>
+        <g fill="#2340F5"><rect x="110" y="418" width="64" height="5"/><rect x="122" y="431" width="92" height="5" fill="#7F8BFF"/><rect x="122" y="444" width="52" height="5" fill="#3DDC84"/><rect x="110" y="457" width="110" height="5" fill="#7F8BFF"/><rect x="110" y="470" width="40" height="5"/><rect x="122" y="483" width="76" height="5" fill="#3DDC84"/></g>
+      </svg>
+      <span class="tag" style="position:absolute;left:12px;top:12px">Bengaluru, India</span>
+      <a class="bx big" href="#work" style="left:11%;top:23%;width:78%;height:75%;--d:.5s" aria-label="Experience"><span class="tag">Srujan &middot; TrendGully since Jul 2025</span></a>
+      <a class="bx" href="#craft" style="left:32%;top:33%;width:36%;height:31%;--d:1.1s" aria-label="How I work"><span class="tag">AI Engineer</span></a>
+      <a class="bx" href="#toolkit" style="left:21%;top:79%;width:58%;height:20%;--d:1.7s" aria-label="Toolkit"><span class="tag">Qwen3-VL &middot; MCP &middot; ClickHouse <b>98%</b></span></a>
+      <span class="hint">hover the boxes</span>
+    </div>
+  </div>
 </section>
 
-<div style="overflow:hidden;border-top:1px solid rgba(255,46,58,0.25);border-bottom:1px solid rgba(255,46,58,0.25);background:#050506;padding:16px 0;white-space:nowrap;">
-  <div style="display:inline-flex;animation:marq 26s linear infinite;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,44px);text-transform:uppercase;">
-    <span style="padding-right:34px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.26);">Generative AI ✦ Multi-Agent RAG ✦ Vision-Language Models ✦ Cloud MLOps ✦ LangGraph ✦ ClickHouse ✦&nbsp;</span>
-    <span aria-hidden="true" style="padding-right:34px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.26);">Generative AI ✦ Multi-Agent RAG ✦ Vision-Language Models ✦ Cloud MLOps ✦ LangGraph ✦ ClickHouse ✦&nbsp;</span>
+<section class="story" id="craft">
+  <div class="wrap">
+    <h2>I build the whole line, from raw pages to an answer.</h2>
+    <p class="lede">Five stages, with the real numbers from my work at TrendGully and Ellucian. Scroll through them.</p>
+    <div class="story-grid">
+      <ol class="steps">
+        <li class="step" data-step="0"><span class="n">1 &middot; Data</span><h3>Scrape, clean, store.</h3><p>Scraping and ETL pipelines across <b>230 brands</b>: 130 apparel, 70 footwear, 30 marketplace. I moved the analytics from MongoDB to ClickHouse, so queries dropped from about <b>6&ndash;7 s to 1&ndash;2 s</b>.</p></li>
+        <li class="step" data-step="1"><span class="n">2 &middot; Train</span><h3>Teach a model to see products.</h3><p>I fine-tuned <b>Qwen3-VL with QLoRA</b> on about 340K products and over 1M images, so it can name the attributes of apparel and footwear on its own.</p></li>
+        <li class="step" data-step="2"><span class="n">3 &middot; Evaluate</span><h3>Check it on data it never saw.</h3><p>Held-out sets, and splits from unseen sources. The labelling model reached <b>98% accuracy</b> on its held-out evaluation set before it joined the ETL workflow.</p></li>
+        <li class="step" data-step="3"><span class="n">4 &middot; Deploy</span><h3>Put it where people use it.</h3><p>Docker, FastAPI and an <b>MCP server</b> that lets business teams ask the fashion-analytics data questions in plain language. CI on GitHub Actions.</p></li>
+        <li class="step" data-step="4"><span class="n">5 &middot; Operate</span><h3>Keep it safe and cheap.</h3><p>Guardrails and memory for agents, and cost control on AWS: a SageMaker dashboard that cut cloud cost by <b>20%</b> and raised utilization by 15%.</p></li>
+      </ol>
+      <div class="stage" aria-hidden="true">
+        <div class="panel" data-panel="0"><span class="cap">pipeline &middot; 230 brands</span>
+          <div class="chips"><span class="chip" style="--i:0">130 apparel</span><span class="chip" style="--i:1">70 footwear</span><span class="chip" style="--i:2">30 marketplace</span><span class="chip" style="--i:3">structured</span><span class="chip" style="--i:4">unstructured</span></div>
+          <div class="bars"><div class="bar"><span>Mongo</span><i style="--v:1"></i><span>6-7 s</span></div><div class="bar"><span>ClickHouse</span><i style="--v:.22;--w:#3DDC84"></i><span>1-2 s</span></div></div>
+        </div>
+        <div class="panel" data-panel="1"><span class="cap">qwen3-vl &middot; qlora</span>
+          <div class="tiles" id="tiles"></div>
+          <div class="attrs"><span>~340K products</span><span>1M+ images</span><span>apparel</span><span>footwear</span></div>
+        </div>
+        <div class="panel" data-panel="2"><span class="cap">held-out evaluation set</span>
+          <svg class="ring" viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/><text x="60" y="68">98%</text><text class="s" x="60" y="84">accuracy</text></svg>
+        </div>
+        <div class="panel" data-panel="3"><span class="cap">ship it</span>
+          <div class="chain"><span style="--i:0">Docker</span><span style="--i:1">FastAPI</span><span style="--i:2">MCP server</span><span style="--i:3">GitHub Actions</span></div>
+          <p class="note">An LLM analytics agent that business stakeholders query in natural language.</p>
+        </div>
+        <div class="panel" data-panel="4"><span class="cap">aws sagemaker &middot; ellucian</span>
+          <div class="bars"><div class="bar"><span>Before</span><i style="--v:1"></i><span>100%</span></div><div class="bar"><span>After</span><i style="--v:.8;--w:#3DDC84"></i><span>-20%</span></div><div class="bar"><span>Use</span><i style="--v:.15;--w:#7F8BFF"></i><span>+15%</span></div></div>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
-
-<section style="border-bottom:1px solid rgba(255,46,58,0.25);background:#050506;">
-  <div data-reveal="true" style="max-width:1200px;margin:0 auto;">
-    <div style="display:flex;align-items:center;gap:10px;padding:16px 30px 2px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:#FF2E3A;"><span style="width:8px;height:8px;border-radius:50%;background:#FF2E3A;box-shadow:0 0 10px #FF2E3A;animation:pfblink 1s infinite;"></span>SUBJECT STATS · READ-ONLY</div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);">
-      <div style="padding:26px 30px 32px;border-right:1px solid rgba(255,255,255,0.07);"><div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,4vw,54px);font-weight:700;color:#FF2E3A;line-height:1;letter-spacing:-0.02em;"><span data-count="true" data-target="9.03" data-decimals="2">0</span><span style="font-size:22px;color:#5b6576;">/10</span></div><div style="font-size:12px;color:#8A93A3;font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:12px;">B.E. CGPA</div></div>
-      <div style="padding:26px 30px 32px;border-right:1px solid rgba(255,255,255,0.07);"><div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,4vw,54px);font-weight:700;color:#FF2E3A;line-height:1;letter-spacing:-0.02em;"><span data-count="true" data-target="98">0</span><span style="font-size:22px;color:#5b6576;">%</span></div><div style="font-size:12px;color:#8A93A3;font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:12px;">VLM ACCURACY</div></div>
-      <div style="padding:26px 30px 32px;border-right:1px solid rgba(255,255,255,0.07);"><div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,4vw,54px);font-weight:700;color:#FF2E3A;line-height:1;letter-spacing:-0.02em;"><span data-count="true" data-target="20">0</span><span style="font-size:22px;color:#5b6576;">%</span></div><div style="font-size:12px;color:#8A93A3;font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:12px;">AWS COST CUT</div></div>
-      <div style="padding:26px 30px 32px;"><div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,4vw,54px);font-weight:700;color:#FF2E3A;line-height:1;letter-spacing:-0.02em;"><span data-count="true" data-target="3">0</span><span style="font-size:22px;color:#5b6576;">K+</span></div><div style="font-size:12px;color:#8A93A3;font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:12px;">YOUTUBE COMMUNITY</div></div>
+</section>
+<section id="work">
+  <div class="wrap">
+    <div class="head"><h2>Where I've worked.</h2><p class="lede">One full-time role and two internships, in the order they happened, newest first.</p></div>
+    <div class="timeline" id="timeline"><span class="rail"></span>
+      {% for r in profile.experience %}
+      <article class="role{% if r.is_current %} now{% endif %} rv">
+        <span class="when">{{ r.period }} &middot; {{ r.location }}</span>
+        <h3>{{ r.role }} <small>at {{ r.company }}</small></h3>
+        <ul>{% for h in r.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+        <div class="tags">{% for t in r.tech_tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>
 
-<section id="explore" style="padding:100px 40px 96px;background:#050506;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div class="ml-sechead" data-reveal="true">
-      <div class="ml-secrow"><span class="ml-tag">SCENE SELECT</span><div class="ml-stripe"></div><span class="ml-tc">{{ site_pages | length }} SCENES · PICK ONE</span></div>
-      <h2 class="ml-h2">The Cut.</h2>
-      <p class="ml-sub">Experience, projects, skills and education, each on its own page.</p>
-    </div>
-    <div class="dir-grid">
-      {% for pg in site_pages %}
-      <div data-reveal="true">
-        <a href="{{ pg.href }}" data-cut-page="{{ pg.cut }}" class="dir-card">
-          <span class="dir-card__still"><span class="dir-card__lab">SCENE 0{{ loop.index }} · {{ pg.scene | upper }}</span><span class="dir-card__n">0{{ loop.index }}</span></span>
-          <span class="dir-card__body"><span class="dir-card__t">{{ pg.title }}</span><span class="dir-card__p">{{ pg.blurb }}</span><span class="dir-card__go">OPEN SCENE →</span></span>
-        </a>
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Things I've built.</h2><p class="lede">Open one to read what it does and how it is made.</p></div>
+    <div class="plist">
+      {% for p in profile.projects if p.tech_stack or p.features %}
+      <div class="proj">
+        <button type="button" aria-expanded="false" aria-controls="pb-{{ p.id }}">
+          <span><h3>{{ p.title }}</h3><span class="st">{{ p.badge|lower }} &middot; {{ p.period|lower }}</span></span>
+          <span class="tl">{{ p.tagline }}</span><span class="pm" aria-hidden="true"></span>
+        </button>
+        <div class="pbody" id="pb-{{ p.id }}"><div><div class="pin">
+          <div><p>{{ p.description }}</p>{% if p.features %}<ul>{% for f in p.features[:5] %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}</div>
+          <div><div class="tags">{% for s in p.tech_stack %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+            <div class="lk">{% if p.demo and p.demo != '#' %}<a class="btn fill" href="{{ p.demo }}" target="_blank" rel="noopener">Open live site</a>{% endif %}<a class="btn" href="{{ p.github }}" target="_blank" rel="noopener">Code on GitHub</a></div></div>
+        </div></div></div>
       </div>
       {% endfor %}
     </div>
-{% include "_mlops_band.html" %}
   </div>
 </section>
 
-<div style="overflow:hidden;border-top:1px solid rgba(255,46,58,0.25);border-bottom:1px solid rgba(255,46,58,0.25);background:#050506;padding:16px 0;white-space:nowrap;">
-  <div style="display:inline-flex;animation:marq 30s linear infinite reverse;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,44px);text-transform:uppercase;">
-    <span style="padding-right:34px;color:transparent;-webkit-text-stroke:1px rgba(255,46,58,0.45);">Let's build ✦ Ship it ✦ Available for hire ✦ srujan.ai ✦&nbsp;</span>
-    <span aria-hidden="true" style="padding-right:34px;color:transparent;-webkit-text-stroke:1px rgba(255,46,58,0.45);">Let's build ✦ Ship it ✦ Available for hire ✦ srujan.ai ✦&nbsp;</span>
-  </div>
-</div>
+<section id="toolkit">
+  <div class="wrap">
+    <div class="head"><h2>What I work with.</h2><p class="lede">Grouped the way I use them day to day.</p></div>
+    <div class="tabs" role="tablist" id="tabs">{% for g in profile.skill_groups %}<button role="tab" type="button" aria-selected="{{ 'true' if loop.first else 'false' }}" data-g="{{ loop.index0 }}">{{ g.name }}</button>{% endfor %}</div>
+    <div class="kit" id="kit" aria-live="polite"></div>
+    <script type="application/json" id="kit-data">{{ profile.skill_groups|tojson }}</script>
 
-<section id="achievements" style="padding:60px 40px 110px;background:#050506;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div data-reveal="true" style="display:flex;align-items:center;gap:14px;margin-bottom:28px;"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:#FF6B5E;">ROLL CREDITS</span><div style="flex:1;height:1px;background:rgba(255,46,58,0.25);"></div></div>
-    <div data-reveal="true" style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,0.08);margin-bottom:30px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;border-bottom:1px solid rgba(255,255,255,0.08);"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6a7280;letter-spacing:1px;">01 · AWARD</span><span style="flex:1;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(16px,1.8vw,22px);color:#F3F6FB;">Winner — Ellucian Hackathon</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A93A3;">Ellucian</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;border-bottom:1px solid rgba(255,255,255,0.08);"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6a7280;letter-spacing:1px;">02 · CERT</span><span style="flex:1;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(16px,1.8vw,22px);color:#F3F6FB;">Agentic AI Certification</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A93A3;">DeepLearning.AI</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;border-bottom:1px solid rgba(255,255,255,0.08);"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6a7280;letter-spacing:1px;">03 · CERT</span><span style="flex:1;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(16px,1.8vw,22px);color:#F3F6FB;">AWS Fundamentals</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A93A3;">Coursera</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;border-bottom:1px solid rgba(255,255,255,0.08);"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6a7280;letter-spacing:1px;">04 · CREATOR</span><span style="flex:1;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(16px,1.8vw,22px);color:#F3F6FB;">YouTube — SruthasSnap</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A93A3;">3K+ subs</span></div>
+    <div class="head" style="margin-top:clamp(64px,9vw,120px)"><h2>Where I studied.</h2></div>
+    <div class="edu">
+      {% for e in profile.education_history %}
+      <article class="rv"><div class="sc"><span data-count="{{ e.score }}" data-dec="{{ e.decimals }}">{{ e.score }}</span><small>{{ e.unit }}{{ e.out_of }}</small></div>
+        <div class="bar2"><i style="--v:{{ e.pct / 100 }}"></i></div>
+        <h3>{{ e.level_long }}</h3><p>{{ e.program }}{% if e.program_detail %} ({{ e.program_detail }}){% endif %}<br>{{ e.institution }}{% if e.period %} &middot; {{ e.period }}{% endif %}</p></article>
+      {% endfor %}
     </div>
-    <div data-reveal="true"><a href="/education" data-cut-page="EDUCATION" class="edu-link" style="background:linear-gradient(120deg,rgba(255,46,58,0.1),#0b0b0d);border:1px solid rgba(255,255,255,0.08);border-left:2px solid #FF2E3A;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;">
-      <div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:#FF6B5E;text-transform:uppercase;">Education</div><h3 style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;margin:6px 0 4px;color:#F3F6FB;">CMR Institute of Technology</h3><p style="margin:0;color:#9AA4B4;font-size:14.5px;">B.E. AI &amp; Data Science · <span style="color:#FF2E3A;font-weight:700;">CGPA 9.03</span> · PU 95.6% · 10th 92.32%</p></div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8A93A3;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:10px 20px;">ALL EDUCATION <span style="color:#FF2E3A;">→</span></div>
-    </a></div>
+    <div class="beyond">
+      {% for a in profile.achievements_and_certifications %}<div class="rv"><b>{{ a.title }}</b><span>{{ a.issuer }}</span></div>{% endfor %}
+    </div>
   </div>
 </section>
 
-<section id="contact" style="padding:110px 40px;background:#050506;border-top:1px solid rgba(255,46,58,0.25);">
-  <div data-reveal="true" style="max-width:1100px;margin:0 auto;background:#0b0b0d;border:1px solid rgba(255,46,58,0.22);padding:50px;display:grid;grid-template-columns:1fr 1fr;gap:48px;">
-    <div>
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:2px;color:#FF2E3A;background:#060607;border:1px solid rgba(255,46,58,0.4);padding:8px 13px;">FINAL SCENE</span><div style="flex:1;min-width:50px;height:13px;background:repeating-linear-gradient(45deg,#0f0f10 0 9px,#d9d9d9 9px 18px);opacity:0.5;"></div></div>
-      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,4.4vw,54px);font-weight:700;letter-spacing:-0.02em;text-transform:uppercase;margin:0 0 16px;color:#F3F6FB;">That's a wrap.<br><span style="color:#FF2E3A;">Let's roll.</span></h2>
-      <p style="color:#9AA4B4;font-size:15.5px;line-height:1.6;margin:0 0 28px;">Open to full-time AI Engineering roles, multi-agent RAG architecture and custom LLM solutions.</p>
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <a href="mailto:srujansrutha01@gmail.com" data-magnetic="true" style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:15px 20px;transition:border-color 0.3s;"><span style="font-family:'JetBrains Mono',monospace;color:#FF2E3A;">@</span><div><div style="font-size:11.5px;color:#6b7688;font-family:'JetBrains Mono',monospace;">EMAIL</div><div style="font-weight:700;color:#EDEFF2;font-size:14px;">srujansrutha01@gmail.com</div></div></a>
-        <a href="tel:+919741021059" style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:15px 20px;transition:border-color 0.3s;"><span style="font-family:'JetBrains Mono',monospace;color:#FF2E3A;">#</span><div><div style="font-size:11.5px;color:#6b7688;font-family:'JetBrains Mono',monospace;">PHONE</div><div style="font-weight:700;color:#EDEFF2;font-size:14px;">+91 97410 21059</div></div></a>
-        <a href="https://linkedin.com/in/srujan-vishwakarma" target="_blank" style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:15px 20px;transition:border-color 0.3s;"><span style="font-family:'JetBrains Mono',monospace;color:#FF2E3A;">in</span><div><div style="font-size:11.5px;color:#6b7688;font-family:'JetBrains Mono',monospace;">LINKEDIN</div><div style="font-weight:700;color:#EDEFF2;font-size:14px;">srujan-vishwakarma</div></div></a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk.</h2>
+    <div class="cgrid">
+      <div>
+        <button class="mail" type="button" id="mail" data-email="{{ profile.email }}">{{ profile.email }}</button>
+        <p class="copied" id="copied" aria-live="polite">Click to copy</p>
+        <div class="soc"><a href="{{ profile.social.linkedin }}" target="_blank" rel="noopener">LinkedIn</a><a href="{{ profile.social.github }}" target="_blank" rel="noopener">GitHub</a><a href="{{ profile.social.youtube }}" target="_blank" rel="noopener">YouTube</a></div>
       </div>
+      <form class="cform" data-contact-form>
+        <input data-cf="name" placeholder="Your name" aria-label="Your name" required>
+        <input data-cf="email" type="email" placeholder="Your email" aria-label="Your email" required>
+        <textarea data-cf="message" placeholder="What would you like to talk about?" aria-label="Message" required></textarea>
+        <button class="btn" type="submit">Send message</button>
+        <p class="cstat" data-cf-status role="status"></p>
+      </form>
     </div>
-    <form data-contact-form="true" style="display:flex;flex-direction:column;gap:14px;">
-      <input class="pf-input" data-cf="name" type="text" placeholder="Your name" required style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);padding:15px 18px;color:#EDEFF2;font-size:15px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;">
-      <input class="pf-input" data-cf="email" type="email" placeholder="Your email" required style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);padding:15px 18px;color:#EDEFF2;font-size:15px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;">
-      <textarea class="pf-input" data-cf="message" rows="5" placeholder="Your message" required style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);padding:15px 18px;color:#EDEFF2;font-size:15px;outline:none;resize:vertical;transition:border-color 0.2s,box-shadow 0.2s;"></textarea>
-      <button type="submit" data-magnetic="true" style="cursor:pointer;background:#FF2E3A;color:#fff;border:none;padding:16px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;letter-spacing:1px;">▶ TRANSMIT MESSAGE</button>
-      <div data-cf-status="true" style="display:none;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#FF6B5E;padding-top:4px;"></div>
-    </form>
   </div>
 </section>
+</main>
+<footer><div class="wrap"><span>&copy; {{ profile.name }}</span><span>Bengaluru &middot; built to be read, not just looked at</span></div></footer>
 
-{% include "_footer.html" %}
-
-{% include "_widgets.html" %}
-
-<script src="{{ static_url('js/main.js') }}"></script>
+<aside class="chat" id="chat" aria-label="COMMS chat" aria-hidden="true">
+  <header><span><i></i>COMMS &middot; ask about Srujan</span><button type="button" data-close-chat aria-label="Close chat">&times;</button></header>
+  <div class="msgs" id="msgs"><div class="m">Hi, I'm COMMS. Ask me about Srujan's work, projects or skills.</div></div>
+  <div class="sugg"><button type="button" data-suggest="What has Srujan built?">What has he built?</button><button type="button" data-suggest="Tell me about his Agentic ChatBot">Agentic ChatBot</button><button type="button" data-suggest="What is his biggest technical impact?">Biggest impact?</button><button type="button" data-suggest="What is his MLOps experience?">MLOps</button></div>
+  <form id="chatform"><input id="chatin" autocomplete="off" maxlength="500" placeholder="Type a question" aria-label="Your question"><button type="submit">Send</button></form>
+</aside>
+<script src="{{ static_url('js/site.js') }}" defer></script>
 </body>
 </html>

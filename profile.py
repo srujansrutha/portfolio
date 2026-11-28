@@ -4,6 +4,7 @@ import re
 from typing import Dict, List, Optional
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, EmailStr
@@ -239,18 +240,28 @@ PROFILE_DATA = {
         {
             "id": "full-stack-ai-automation",
             "title": "Full Stack AI Automation",
-            "status": "in_progress",
-            "badge": "IN PROGRESS",
-            "category": "In Progress",
-            "period": "Building now",
-            "tagline": "Stack coming soon",
-            "summary": "Being built right now. Code, architecture and a live demo will appear here as they land on GitHub.",
-            "description": "This project is being built right now. The stack, architecture and a live demo will be added as the code lands on GitHub.",
-            "features": [],
+            "status": "live",
+            "badge": "LIVE",
+            "category": "Data & MLOps",
+            "period": "Live now",
+            "tagline": "Airflow · ClickHouse · Ollama · FastAPI · React",
+            "summary": "A gadget price and demand tracker: nightly scrapers, a labelling pipeline and a public website, all running end to end.",
+            "description": (
+                "Pricelens tracks phone and laptop prices across brands and countries. Airflow scrapes every brand each night, a "
+                "pipeline checks and enriches the data, a local LLM labels every product with its specs, and the finished tables are "
+                "pushed to a small Azure server that serves the website."
+            ),
+            "features": [
+                "Airflow runs one scraper per brand and country every night; each brand's pipeline starts when its data arrives.",
+                "The pipeline validates the data, tracks price changes and flash sales, and judges deals against each product's usual price.",
+                "A local LLM (Ollama, qwen3:8b) labels each product with its specs.",
+                "Finished tables are pushed over HTTPS to ClickHouse on an Azure VM, with checks and retries.",
+                "Pricelens website (FastAPI and React) with a shopper view and a brand demand view.",
+            ],
             "roadmap": [],
-            "tech_stack": [],
+            "tech_stack": ["Airflow", "ClickHouse", "Ollama", "FastAPI", "React", "Docker", "Azure", "Caddy"],
             "github": "https://github.com/srujansrutha/Full-Stack-AI-Automation",
-            "demo": "#",
+            "demo": "https://52-184-83-238.sslip.io",
         },
         {
             "id": "project-2",
@@ -503,19 +514,6 @@ MLOPS_DATA = {
 for _stage in MLOPS_DATA["stages"]:
     _stage["count"] = sum(1 for _p in MLOPS_DATA["projects"] if _stage["id"] in _p["stages"])
 
-# Dedicated pages, in nav / reading order.
-SITE_PAGES = [
-    {"slug": "experience", "title": "Experience", "href": "/experience", "cut": "EXPERIENCE", "scene": "The Record",
-     "blurb": "3 roles across TrendGully, Ellucian and CSIR4PI (NAL)."},
-    {"slug": "projects", "title": "Projects", "href": "/projects", "cut": "PROJECTS", "scene": "The Work",
-     "blurb": "Agentic ChatBot, Global Wheat Detection and two new builds in progress."},
-    {"slug": "skills", "title": "Skills", "href": "/skills", "cut": "SKILLS", "scene": "The Toolkit",
-     "blurb": "GenAI, fine-tuning, frameworks, deployment, cloud and data."},
-    {"slug": "education", "title": "Education", "href": "/education", "cut": "EDUCATION", "scene": "The Syllabus",
-     "blurb": "B.E. AI & Data Science (9.03 CGPA), PU 95.6%, 10th 92.32%."},
-]
-templates.env.globals["site_pages"] = SITE_PAGES
-
 try:
     from pydantic import EmailStr
 except ImportError:
@@ -540,34 +538,16 @@ async def read_root(request: Request):
     """Serves the main interactive portfolio page."""
     return templates.TemplateResponse(request=request, name="index.html", context={"profile": PROFILE_DATA})
 
-@app.get("/mlops", response_class=HTMLResponse)
-async def read_mlops(request: Request):
-    """Serves the MLOps projects page."""
-    return templates.TemplateResponse(request=request, name="mlops.html", context={"profile": PROFILE_DATA, "mlops": MLOPS_DATA})
+# The old multi-page site is now one page; keep the old addresses working.
+_OLD_PAGES = {"/mlops": "/#craft", "/experience": "/#work", "/projects": "/#projects", "/skills": "/#toolkit", "/education": "/#toolkit"}
 
-def _page(request: Request, slug: str):
-    return templates.TemplateResponse(request=request, name=f"{slug}.html", context={"profile": PROFILE_DATA, "active": slug})
+def _old_page(target: str):
+    async def _go():
+        return RedirectResponse(url=target, status_code=301)
+    return _go
 
-@app.get("/experience", response_class=HTMLResponse)
-async def read_experience(request: Request):
-    """Experience page (roles from the resume)."""
-    return _page(request, "experience")
-
-@app.get("/projects", response_class=HTMLResponse)
-async def read_projects(request: Request):
-    """Projects page (case files)."""
-    return _page(request, "projects")
-
-@app.get("/skills", response_class=HTMLResponse)
-async def read_skills(request: Request):
-    """Skills page (resume skill groups + levels)."""
-    return _page(request, "skills")
-
-@app.get("/education", response_class=HTMLResponse)
-async def read_education(request: Request):
-    """Education page (B.E., PU, 10th)."""
-    return _page(request, "education")
-
+for _path, _target in _OLD_PAGES.items():
+    app.add_api_route(_path, _old_page(_target), methods=["GET"], include_in_schema=False)
 @app.get("/api/education")
 async def get_education():
     """Returns the full education history (newest first)."""
@@ -617,7 +597,7 @@ def _keyword_reply(msg: str) -> str:
             "Srujan's MLOps work spans the whole ML lifecycle: scraping + ETL for 230 brands and a MongoDB to ClickHouse migration "
             "(queries ~6–7 s to ~1–2 s), Qwen3-VL QLoRA fine-tuning at 98% held-out accuracy, an MCP analytics agent in production, "
             "AWS SageMaker cost optimization (-20% cost), and open-source repos with GitHub Actions CI, Docker Compose and automated tests. "
-            "See the full breakdown at /mlops."
+            "See the How I work section on this page for the full breakdown."
         )
     elif re.search(r"\b(hello|hi|hey)\b", msg) or "who are you" in msg:   # whole words: "his" is not "hi"
         reply = (
@@ -659,13 +639,13 @@ def _keyword_reply(msg: str) -> str:
         reply = (
             "Srujan graduated with a B.E. in Artificial Intelligence & Data Science from CMR Institute of Technology (CMRIT), Bangalore "
             "(2021-2025) with a CGPA of 9.03 / 10. Before that he scored 95.6% in PU (PCMB) at Parivarthana PU College and 92.32% in "
-            "10th at Gurudeva School, Kotturu. Details at /education."
+            "10th at Gurudeva School, Kotturu. Details are in the Education section of this page."
         )
     elif any(k in msg for k in ["project", "built", "build"]):
         reply = (
-            "Srujan's projects: Full Stack AI Automation and Project 2 (both being built now), the Agentic ChatBot "
+            "Srujan's projects: Full Stack AI Automation (live now: scrapers, a labelling pipeline and a public price-tracking site), the Agentic ChatBot "
             "(local-first LangGraph assistant with document and image RAG), and Global Wheat Detection (YOLO11 + an LLM "
-            "crop-advice model). Details and GitHub links at /projects."
+            "crop-advice model). Details and GitHub links are in the Projects section."
         )
     elif any(k in msg for k in ["contact", "email", "phone", "hire"]):
         reply = (
@@ -701,7 +681,7 @@ def _system_prompt(detailed: bool = False) -> str:
         + " | ".join(f"{e['company']} - {e['role']} ({e['period']})" for e in PROFILE_DATA['experience'])
         + ". Projects: "
         + " | ".join(f"{p['title']}: {p['tagline']}" for p in PROFILE_DATA['projects'])
-        + ". MLOps projects (full page at /mlops): "
+        + ". MLOps projects: "
         + " | ".join(f"{p['title']} ({p['org']}; stages: {', '.join(p['stages'])})" for p in MLOPS_DATA['projects'])
         + ". If asked something unrelated to Srujan, gently redirect to his work. Never invent facts beyond these."
     )
