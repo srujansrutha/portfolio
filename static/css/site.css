@@ -230,6 +230,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  /* colour-only pulse, no movement: stays on so the Train panel is never a dead grid */
+  .panel.on .tiles b.l{animation-duration:3s!important;animation-iteration-count:infinite!important}
   .rv{opacity:1;transform:none}
   .step{opacity:1}
 }
