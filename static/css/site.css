@@ -103,6 +103,14 @@ section{padding:clamp(72px,11vw,150px) 0}
 .panel.on .ring .fg{stroke-dashoffset:6.5}
 .ring text{fill:#fff;font:700 38px var(--display);text-anchor:middle}
 .ring text.s{font:500 9px var(--mono);fill:#8F9AA9}
+.dots{display:flex;flex-wrap:wrap;gap:4px;max-width:330px;margin:0 auto}
+.dots i{width:9px;height:9px;background:#2B3442}
+.panel.on .dots i{animation:pass .25s forwards;animation-delay:calc(var(--i)*50ms + 600ms)}
+.panel.on .dots i.x{animation-name:miss}
+@keyframes pass{to{background:#3DDC84}}
+@keyframes miss{to{background:#FFB020}}
+.tally{font:500 12.5px var(--mono);color:#8F9AA9;text-align:center;margin:0}
+.tally b{color:#fff;font-weight:600}
 .chain{display:flex;flex-wrap:wrap;gap:0;margin:auto 0}
 .chain span{font:600 15px var(--body);padding:16px 18px;border:1px solid var(--night-line);color:#6C7686;position:relative;margin:0 -1px -1px 0;transition:color .4s,background .4s,border-color .4s;transition-delay:calc(var(--i)*220ms)}
 .panel.on .chain span{color:#fff;background:#202A5A;border-color:#7F8BFF}
@@ -111,6 +119,9 @@ section{padding:clamp(72px,11vw,150px) 0}
   .story-grid{grid-template-columns:1fr}
   .stage{order:-1;top:68px;height:300px;z-index:2}
   .step{min-height:62vh}
+  .ring{width:104px}
+  .dots{gap:3px}
+  .dots i{width:7px;height:7px}
   .tiles{grid-template-columns:repeat(10,1fr);gap:3px}
   .panel{gap:12px;padding:16px}
 }
@@ -228,11 +239,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .rv.in{opacity:1;transform:none}
 .hero .rv{transition-delay:calc(var(--i,0)*90ms)}
 @media(prefers-reduced-motion:reduce){
+  /* Only big movement is removed. Small in-place motion (fills, draws, colour pulses) stays, because it is the point of the page. */
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
-  /* colour-only pulse, no movement: stays on so the Train panel is never a dead grid */
-  .panel.on .tiles b.l{animation-duration:3s!important;animation-iteration-count:infinite!important}
-  .rv{opacity:1;transform:none}
-  .step{opacity:1}
+  .rv,.panel,.chip{transform:none}
+  .panel{transition:opacity .3s}
 }
 @media print{.nav,.chat,.progress{display:none}}

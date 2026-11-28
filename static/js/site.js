@@ -30,7 +30,7 @@
   function countUp(el) {
     var end = parseFloat(el.getAttribute("data-count")), dec = parseInt(el.getAttribute("data-dec") || "0", 10),
         suf = el.getAttribute("data-suffix") || "";
-    if (calm || !(end >= 10 || dec)) return;
+    if (!(end >= 10 || dec)) return;
     var t0 = null, dur = 1300;
     function step(t) {
       if (t0 === null) t0 = t;
@@ -55,7 +55,7 @@
 
   /* ---------- hero: the avatar's eyes follow the pointer ---------- */
   var eyes = [$("#eyeL"), $("#eyeR")], frame = $("#frame");
-  if (frame && !calm && fine) {
+  if (frame && fine) {
     document.addEventListener("pointermove", function (e) {
       var r = frame.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.55;
       var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, m = Math.min(4, d / 60);
@@ -64,7 +64,7 @@
   }
 
   /* ---------- magnetic buttons ---------- */
-  if (!calm && fine) {
+  if (fine) {
     $$("[data-magnet]").forEach(function (b) {
       b.addEventListener("pointermove", function (e) {
         var r = b.getBoundingClientRect();
@@ -80,10 +80,28 @@
     var lit = {}; for (var k = 0; k < 14; k++) lit[(k * 37 + 11) % 96] = k;
     for (var i = 0; i < 96; i++) { var b = document.createElement("b"); if (i in lit) { b.className = "l"; b.style.setProperty("--i", lit[i]); } tiles.appendChild(b); }
   }
-  var steps = $$(".step"), panels = $$(".panel");
+  /* Evaluate panel: 50 test samples tick through, 49 pass, so the ring lands on 98% */
+  var dots = $("#evdots"), ringTxt = $(".ring text:not(.s)"), tally = $("#tally"), evalRaf = 0;
+  if (dots) for (var d = 0; d < 50; d++) { var di = document.createElement("i"); di.style.setProperty("--i", d); if (d === 31) di.className = "x"; dots.appendChild(di); }
+  function runEval(on) {
+    cancelAnimationFrame(evalRaf);
+    if (!ringTxt || !tally) return;
+    if (!on) { ringTxt.textContent = "98%"; tally.textContent = "49"; return; }
+    var t0 = performance.now();
+    function tick(now) {
+      var k = Math.min(1, (now - t0) / 3100);
+
+      ringTxt.textContent = Math.round(98 * Math.min(1, (now - t0) / 1800)) + "%";
+      tally.textContent = Math.max(0, Math.min(49, Math.round(49 * (now - t0 - 600) / 2500)));
+      if (k < 1) evalRaf = requestAnimationFrame(tick); else { ringTxt.textContent = "98%"; tally.textContent = "49"; }
+    }
+    evalRaf = requestAnimationFrame(tick);
+  }
+  var steps = $$(".step"), panels = $$(".panel"), cur = -1;
   function show(n) {
     steps.forEach(function (s, i) { s.classList.toggle("on", i === n); });
     panels.forEach(function (p, i) { p.classList.toggle("on", i === n); });
+    if (n !== cur) { if (n === 2) runEval(true); else if (cur === 2) runEval(false); cur = n; }
   }
   if (steps.length) {
     show(0);
