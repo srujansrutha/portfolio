@@ -2,12 +2,6 @@
 (function () {
   "use strict";
 
-  var projects = {
-    "agentic-rag": { badge: "FEATURED · GitHub", title: "Agentic ChatBot", tagline: "LangGraph agent · ClickHouse + MongoDB tools · document & image RAG", desc: "A LangGraph agent on FastAPI that queries ClickHouse and MongoDB tools to give business-friendly answers, with RAG over PDF/DOCX and multimodal image RAG using CLIP.", features: ["LangGraph agent on FastAPI querying ClickHouse and MongoDB tools for business-friendly answers.", "RAG over PDF/DOCX with sentence-transformer embeddings, plus multimodal image RAG using CLIP.", "Short- and long-term memory via Redis conversation history and LangGraph SQLite checkpointing.", "Guardrails, token-based security, automated tests, an evaluation script and Docker Compose deployment."], stack: ["FastAPI", "LangGraph", "LangChain", "Ollama", "Redis", "MongoDB", "ClickHouse", "CLIP", "Docker"], github: "https://github.com/srujansrutha/Agentic-Bot" },
-    "wheat-detection": { badge: "COMPUTER VISION · Intel AI for Youth", title: "Global Wheat Detection", tagline: "YOLO11 detection, held-out-farm evaluation + LoRA-tuned Qwen2.5 advisor", desc: "YOLO11s fine-tuned on 148K annotations (3.4K images, 7 farms) and evaluated on held-out farms, paired with a LoRA fine-tuned Qwen2.5-3B-Instruct that gives crop-quality and fertilizer advice.", features: ["0.945 mAP@50 in-domain and 0.890 on held-out farms.", "Source-disjoint train/val/OOD split; traced a 0.15 mAP@50-95 domain-shift gap to object scale and density.", "LoRA fine-tuned Qwen2.5-3B-Instruct for crop-quality and fertilizer advice.", "Served through a FastAPI inference endpoint."], stack: ["YOLO11", "PyTorch", "Ultralytics", "Qwen2.5", "LoRA/PEFT", "FastAPI"], github: "https://github.com/srujansrutha/GWD-workflow" },
-    "mcp-fashion-analytics": { badge: "PRODUCTION AI · TrendGully", title: "MCP Fashion Analytics", tagline: "Natural-language querying over ClickHouse", desc: "An MCP-powered LLM analytics agent that integrates the fashion-analytics data layer through an MCP server, so business stakeholders can query datasets in natural language.", features: ["MCP server over the fashion-analytics data layer, with tool bindings for LLM context.", "ClickHouse backend — analytical queries cut from ~6–7 s to ~1–2 s after the MongoDB migration.", "Companion work: Qwen3-VL fine-tuned with QLoRA for attribute labeling, 98% accuracy on a held-out set."], stack: ["MCP", "ClickHouse", "MongoDB", "Python", "Qwen3-VL"] },
-    "cloud-cost-agent": { badge: "ENTERPRISE · Ellucian", title: "AWS Cloud Cost Optimization Agent", tagline: "SageMaker predictive analytics + multi-agent recommender · −20% spend", desc: "An AI-driven cloud cost optimization dashboard on AWS SageMaker with predictive analytics, plus a multi-agent recommendation system integrating multiple AWS services for resource optimization.", features: ["Cut cloud costs 20% and improved utilization 15% with predictive analytics.", "Multi-agent recommendation system integrating multiple AWS services.", "Fine-tuned an LLM code-generation system that converts natural-language prompts into executable code."], stack: ["SageMaker", "AWS", "Multi-Agent", "Python", "Predictive Analytics"] }
-  };
 
   var busy = false;
   var cutA, cutB;
@@ -23,6 +17,7 @@
     initPalette();
     initContact();
     initPageCuts();
+    initSoonLinks();
   });
 
   /* ---------- hero video: seamless background loop + elapsed timer ---------- */
@@ -124,7 +119,10 @@
         el.style.transform = "perspective(900px) rotateY(0) rotateX(0)";
         el.style.borderColor = "rgba(255,46,58,0.22)";
       });
-      el.addEventListener("click", function () { openModal(el.dataset.project); });
+      el.addEventListener("click", function (e) { if (e.target.closest("a, button")) return; openModal(el.dataset.project); });
+      el.addEventListener("keydown", function (e) {
+        if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); openModal(el.dataset.project); }
+      });
     });
   }
 
@@ -227,26 +225,71 @@
   }
 
   /* ---------- CASE FILE modal ---------- */
+  var projectIndex = null;
+  function getProject(id) {
+    if (!projectIndex) {
+      projectIndex = {};
+      var src = document.getElementById("projects-data");
+      if (src) { try { JSON.parse(src.textContent).forEach(function (p) { projectIndex[p.id] = p; }); } catch (e) {} }
+    }
+    return projectIndex[id];
+  }
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  }
   function openModal(id) {
-    var p = projects[id]; if (!p) return;
+    var p = getProject(id); if (!p) return;
+    var mono = "font-family:'JetBrains Mono',monospace;";
+    var label = function (t) { return '<div style="' + mono + 'font-size:11px;letter-spacing:1.5px;color:#FF6B5E;margin-bottom:12px;">' + t + '</div>'; };
+    var chips = function (arr, muted) {
+      return '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;">' + arr.map(function (t) {
+        return '<span style="' + mono + 'font-size:12px;padding:5px 12px;' + (muted
+          ? 'color:#9AA4B4;background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.18);'
+          : 'color:#FF6B5E;background:rgba(255,46,58,0.1);border:1px solid rgba(255,46,58,0.25);') + '">' + esc(t) + '</span>';
+      }).join("") + '</div>';
+    };
+    var features = p.features || [], roadmap = p.roadmap || [], stack = p.tech_stack || [];
+    var live = p.demo && p.demo !== "#"
+      ? '<a class="pj-btn" href="' + esc(p.demo) + '" target="_blank" rel="noopener">LIVE SITE <span>↗</span></a>'
+      : '<a class="pj-btn" href="#" data-soon="Live site coming soon. ' + esc(p.title) + ' runs on localhost for now.">LIVE SITE <span>↗</span></a>';
     document.querySelector("[data-modal-body]").innerHTML =
-      '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:1px;color:#FF6B5E;background:rgba(255,46,58,0.12);border:1px solid rgba(255,46,58,0.3);display:inline-block;padding:5px 12px;margin-bottom:16px;">CASE FILE · ' + p.badge + '</div>' +
-      '<h2 style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;margin:0 0 8px;color:#F3F6FB;">' + p.title + '</h2>' +
-      '<div style="color:#FF2E3A;font-weight:600;font-size:14px;margin-bottom:20px;font-family:\'JetBrains Mono\',monospace;">' + p.tagline + '</div>' +
-      '<p style="color:#9AA4B4;font-size:15px;line-height:1.7;margin:0 0 26px;">' + p.desc + '</p>' +
-      '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:1.5px;color:#FF6B5E;margin-bottom:12px;">KEY DELIVERABLES</div>' +
-      '<ul style="list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:10px;">' + p.features.map(function (f) { return '<li style="position:relative;padding-left:24px;color:#B9C4D4;font-size:14.5px;line-height:1.6;"><span style="position:absolute;left:0;color:#FF2E3A;">✓</span>' + f + '</li>'; }).join("") + '</ul>' +
-      '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:1.5px;color:#FF6B5E;margin-bottom:12px;">TECH STACK</div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;">' + p.stack.map(function (t) { return '<span style="font-family:\'JetBrains Mono\',monospace;font-size:12px;color:#FF6B5E;background:rgba(255,46,58,0.1);border:1px solid rgba(255,46,58,0.25);padding:5px 12px;">' + t + '</span>'; }).join("") + '</div>' +
-      (p.github
-        ? '<a href="' + p.github + '" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#FF2E3A;color:#fff;font-family:\'JetBrains Mono\',monospace;font-weight:700;font-size:13px;letter-spacing:1px;padding:12px 22px;">VIEW GITHUB REPO →</a>'
-        : '<div style="font-family:\'JetBrains Mono\',monospace;font-size:12px;letter-spacing:1px;color:#6a7280;border:1px solid rgba(255,255,255,0.1);display:inline-block;padding:10px 16px;">SOURCE NOT PUBLIC · EMPLOYER WORK</div>');
+      '<div style="' + mono + 'font-size:11px;letter-spacing:1px;color:#FF6B5E;background:rgba(255,46,58,0.12);border:1px solid rgba(255,46,58,0.3);display:inline-block;padding:5px 12px;margin-bottom:16px;">CASE FILE · ' + esc(p.badge) + (p.period ? ' · ' + esc(p.period) : '') + '</div>' +
+      '<h2 style="font-family:\'Space Grotesk\',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;margin:0 0 8px;color:#F3F6FB;">' + esc(p.title) + '</h2>' +
+      '<div style="color:#FF2E3A;font-weight:600;font-size:14px;margin-bottom:20px;' + mono + '">' + esc(p.tagline) + '</div>' +
+      '<p style="color:#9AA4B4;font-size:15px;line-height:1.7;margin:0 0 26px;">' + esc(p.description) + '</p>' +
+      (features.length ? label("KEY DELIVERABLES") +
+        '<ul style="list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:10px;">' + features.map(function (f) {
+          return '<li style="position:relative;padding-left:24px;color:#B9C4D4;font-size:14.5px;line-height:1.6;"><span style="position:absolute;left:0;color:#FF2E3A;">✓</span>' + esc(f) + '</li>';
+        }).join("") + '</ul>' : '') +
+      (roadmap.length ? label("ON THE ROADMAP") + chips(roadmap, true) : '') +
+      (stack.length ? label("TECH STACK") + chips(stack, false) : '') +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+        '<a class="pj-btn pj-btn--primary" href="' + esc(p.github) + '" target="_blank" rel="noopener">VIEW ON GITHUB <span>↗</span></a>' + live +
+      '</div>';
     var ov = document.querySelector("[data-modal-overlay]"); ov.style.opacity = "1"; ov.style.pointerEvents = "all";
   }
   function closeModal() { var ov = document.querySelector("[data-modal-overlay]"); ov.style.opacity = "0"; ov.style.pointerEvents = "none"; }
   function initModal() {
     var close = document.querySelector("[data-close-modal]"); if (close) close.addEventListener("click", closeModal);
     var ov = document.querySelector("[data-modal-overlay]"); if (ov) ov.addEventListener("click", function (e) { if (e.target === ov) closeModal(); });
+  }
+
+  /* ---------- placeholder links: brief "coming soon" note ---------- */
+  function toast(msg) {
+    var t = document.querySelector("[data-toast]");
+    if (!t) {
+      t = document.createElement("div"); t.setAttribute("data-toast", "true"); t.setAttribute("role", "status");
+      t.className = "pf-toast"; document.body.appendChild(t);
+    }
+    t.textContent = msg; t.classList.add("is-on");
+    clearTimeout(t._hide); t._hide = setTimeout(function () { t.classList.remove("is-on"); }, 2600);
+  }
+  function initSoonLinks() {
+    // delegated, so it also covers links rendered later inside the case-file modal
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("[data-soon]"); if (!a) return;
+      e.preventDefault(); e.stopPropagation(); toast(a.getAttribute("data-soon"));
+    });
   }
 
   /* ---------- SCENE SELECT command palette ---------- */
