@@ -3,7 +3,7 @@
   --paper:#ECEEE9; --card:#F7F8F5; --ink:#12161B; --muted:#5B636C; --line:#CBD0C9;
   --cobalt:#2340F5; --cobalt-ink:#1429B8; --ok:#0E8F4F; --night:#0E1218; --night2:#161C25; --night-line:#2A323E; --night-text:#C9D1DC;
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Instrument Sans","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-  --pad:clamp(20px,5vw,72px); --max:1180px; --ease:cubic-bezier(.2,.7,.2,1);
+  --pad:clamp(20px,4vw,56px); --max:1360px; --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
