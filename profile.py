@@ -4,7 +4,7 @@ import re
 from typing import Dict, List, Optional
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, EmailStr
@@ -87,7 +87,8 @@ PROFILE_DATA = {
         "youtube": "https://youtube.com/@SruthasSnap"
     },
     "summary": (
-        "AI Engineer with 1+ year building and deploying production LLM and Generative AI systems: RAG pipelines, multi-agent "
+        "AI Engineer with 2+ years of hands-on experience (a full-time role and two internships) building and deploying production "
+        "LLM and Generative AI systems: RAG pipelines, multi-agent "
         "workflows, MCP integrations, and fine-tuned vision-language models. Fine-tuned Qwen3-VL with QLoRA to 98% accuracy on a "
         "held-out evaluation set and shipped an MCP-powered LLM analytics agent for business stakeholders. Works directly with "
         "brand clients and communicates AI results to non-technical teams."
@@ -548,6 +549,18 @@ def _old_page(target: str):
 
 for _path, _target in _OLD_PAGES.items():
     app.add_api_route(_path, _old_page(_target), methods=["GET"], include_in_schema=False)
+RESUME_PATH = os.path.join(os.path.dirname(__file__), "resume", "J_Srujan_Vishwakarma_Resume.pdf")
+
+
+@app.get("/resume.pdf", include_in_schema=False)
+async def download_resume():
+    """The resume PDF, downloaded with a readable file name. no-cache so a replaced PDF shows up right away."""
+    if not os.path.exists(RESUME_PATH):
+        raise HTTPException(status_code=404, detail="Resume not found")
+    return FileResponse(RESUME_PATH, media_type="application/pdf", filename="J_Srujan_Vishwakarma_Resume.pdf",
+                        headers={"Cache-Control": "no-cache"})
+
+
 @app.get("/api/education")
 async def get_education():
     """Returns the full education history (newest first)."""
@@ -647,6 +660,8 @@ def _keyword_reply(msg: str) -> str:
             "(local-first LangGraph assistant with document and image RAG), and Global Wheat Detection (YOLO11 + an LLM "
             "crop-advice model). Details and GitHub links are in the Projects section."
         )
+    elif re.search(r"\b(resume|résumé|cv)\b", msg):
+        reply = "You can download Srujan's resume as a PDF here: /resume.pdf (there is also a Download resume button at the top of the page)."
     elif any(k in msg for k in ["contact", "email", "phone", "hire"]):
         reply = (
             f"You can connect directly with Srujan via:\n"
@@ -657,7 +672,7 @@ def _keyword_reply(msg: str) -> str:
         )
     else:
         reply = (
-            f"Srujan Vishwakarma is an AI Engineer in Bangalore with 1+ year building production Generative AI, RAG, and agentic systems. "
+            f"Srujan Vishwakarma is an AI Engineer in Bangalore with 2+ years building production Generative AI, RAG, and agentic systems. "
             f"He has worked at TrendGully and Ellucian, built high-performance projects, and holds a 9.03 CGPA. "
             f"Try asking specifically about his 'RAG project', 'AWS experience', 'VLM work', or 'Skills'!"
         )
