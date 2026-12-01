@@ -304,7 +304,7 @@ PROFILE_DATA = {
             "roadmap": ["MCP servers", "Semantic caching", "Observability", "Human-in-the-loop", "Time travel", "Multi-agent"],
             "tech_stack": ["FastAPI", "LangGraph", "LangChain", "Ollama", "MongoDB", "Redis", "CLIP", "Gradio", "Docker Compose"],
             "github": "https://github.com/srujansrutha/Agentic-Bot",
-            "demo": "#",
+            "demo": "https://agentic-bot-istt.onrender.com/",
         },
         {
             "id": "wheat-detection",
@@ -328,7 +328,7 @@ PROFILE_DATA = {
             "roadmap": [],
             "tech_stack": ["YOLO11", "PyTorch", "Ultralytics", "Qwen2.5", "LoRA/PEFT", "FastAPI"],
             "github": "https://github.com/srujansrutha/GWD-workflow",
-            "demo": "#",
+            "demo": "https://gwd-workflow-gn6d8fggwmxac4hkj7xmss.streamlit.app/",
         },
     ],
     "achievements_and_certifications": [
