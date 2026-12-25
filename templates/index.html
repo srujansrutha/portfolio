@@ -6,7 +6,7 @@
 <title>{{ profile.name }} &middot; {{ profile.title }}</title>
 <meta name="description" content="{{ profile.summary }}">
 <meta property="og:title" content="{{ profile.name }} - {{ profile.title }}">
-<meta property="og:description" content="Fine-tuned a vision-language model to 98% accuracy, built LLM agents on MCP, and run scraping and ETL over 230 brands.">
+<meta property="og:description" content="Built a LangGraph analytics agent, visual product search and MCP servers, and fine-tuned a vision-language model to 98% accuracy.">
 <meta name="theme-color" content="#ECEEE9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,8 +80,8 @@
       <ol class="steps">
         <li class="step" data-step="0"><span class="n">1 &middot; Data</span><h3>Scrape, clean, store.</h3><p>Scraping and ETL pipelines across <b>230 brands</b>: 130 apparel, 70 footwear, 30 marketplace. I moved the analytics from MongoDB to ClickHouse, so queries dropped from about <b>6&ndash;7 s to 1&ndash;2 s</b>.</p></li>
         <li class="step" data-step="1"><span class="n">2 &middot; Train</span><h3>Teach a model to see products.</h3><p>I fine-tuned <b>Qwen3-VL with QLoRA</b> on about 340K products and over 1M images, so it can name the attributes of apparel and footwear on its own.</p></li>
-        <li class="step" data-step="2"><span class="n">3 &middot; Evaluate</span><h3>Check it on data it never saw.</h3><p>Held-out sets, and splits from unseen sources. The labelling model reached <b>98% accuracy</b> on its held-out evaluation set before it joined the ETL workflow.</p></li>
-        <li class="step" data-step="3"><span class="n">4 &middot; Deploy</span><h3>Put it where people use it.</h3><p>Docker, FastAPI and an <b>MCP server</b> that lets business teams ask the fashion-analytics data questions in plain language. CI on GitHub Actions.</p></li>
+        <li class="step" data-step="2"><span class="n">3 &middot; Evaluate</span><h3>Check it on data it never saw.</h3><p>Held-out sets, and splits from unseen sources. The labelling model reached <b>98% accuracy</b> on its held-out evaluation set before it joined the ETL workflow, and my TrendGPT agent passes <b>67 of 67</b> ground-truth checks.</p></li>
+        <li class="step" data-step="3"><span class="n">4 &middot; Deploy</span><h3>Put it where people use it.</h3><p>Docker, FastAPI and <b>MCP servers</b> built with FastMCP, so Claude and ChatGPT can use the analytics tools directly. CI on GitHub Actions.</p></li>
         <li class="step" data-step="4"><span class="n">5 &middot; Operate</span><h3>Keep it safe and cheap.</h3><p>Guardrails and memory for agents, and cost control on AWS: a SageMaker dashboard that cut cloud cost by <b>20%</b> and raised utilization by 15%.</p></li>
       </ol>
       <div class="stage" aria-hidden="true">
@@ -99,7 +99,7 @@
         </div>
         <div class="panel" data-panel="3"><span class="cap">ship it</span>
           <div class="chain"><span style="--i:0">Docker</span><span style="--i:1">FastAPI</span><span style="--i:2">MCP server</span><span style="--i:3">GitHub Actions</span></div>
-          <p class="note">An LLM analytics agent that business stakeholders query in natural language.</p>
+          <p class="note">Analytics tools that connect to Claude and ChatGPT.</p>
         </div>
         <div class="panel" data-panel="4"><span class="cap">aws sagemaker &middot; ellucian</span>
           <div class="bars"><div class="bar"><span>Before</span><i style="--v:1"></i><span>100%</span></div><div class="bar"><span>After</span><i style="--v:.8;--w:#3DDC84"></i><span>-20%</span></div><div class="bar"><span>Use</span><i style="--v:.15;--w:#7F8BFF"></i><span>+15%</span></div></div>
@@ -137,7 +137,7 @@
         <div class="pbody" id="pb-{{ p.id }}"><div><div class="pin">
           <div><p>{{ p.description }}</p>{% if p.features %}<ul>{% for f in p.features[:5] %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}</div>
           <div><div class="tags">{% for s in p.tech_stack %}<span class="tag">{{ s }}</span>{% endfor %}</div>
-            <div class="lk">{% if p.demo and p.demo != '#' %}<a class="btn fill" href="{{ p.demo }}" target="_blank" rel="noopener">Open live site</a>{% endif %}<a class="btn" href="{{ p.github }}" target="_blank" rel="noopener">Code on GitHub</a></div></div>
+            <div class="lk">{% if p.demo and p.demo != '#' %}<a class="btn fill" href="{{ p.demo }}" target="_blank" rel="noopener">Open live site</a>{% endif %}{% if p.github %}<a class="btn" href="{{ p.github }}" target="_blank" rel="noopener">Code on GitHub</a>{% endif %}</div></div>
         </div></div></div>
       </div>
       {% endfor %}

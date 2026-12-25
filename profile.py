@@ -77,7 +77,7 @@ async def revalidate_pages(request: Request, call_next):
 PROFILE_DATA = {
     "name": "J Srujan Vishwakarma",
     "title": "AI Engineer",
-    "specialization": "Generative AI | LLMs | RAG | Agentic AI | MCP | VLM Fine-Tuning",
+    "specialization": "Generative AI | LLMs | RAG | Agentic AI | MCP | LangGraph",
     "email": "srujansrutha01@gmail.com",
     "phone": "+91-9741021059",
     "location": "Bengaluru, India",
@@ -87,11 +87,10 @@ PROFILE_DATA = {
         "youtube": "https://youtube.com/@SruthasSnap"
     },
     "summary": (
-        "AI Engineer with 2+ years of hands-on experience (a full-time role and two internships) building and deploying production "
-        "LLM and Generative AI systems: RAG pipelines, multi-agent "
-        "workflows, MCP integrations, and fine-tuned vision-language models. Fine-tuned Qwen3-VL with QLoRA to 98% accuracy on a "
-        "held-out evaluation set and shipped an MCP-powered LLM analytics agent for business stakeholders. Works directly with "
-        "brand clients and communicates AI results to non-technical teams."
+        "AI Engineer with 2+ years of experience (incl. internships) building and deploying scalable Generative AI in Python: LLM agents, "
+        "RAG, text-to-SQL, visual search and MCP servers. Built TrendGPT, a LangGraph agent passing 67/67 ground-truth checks; "
+        "fine-tuned Qwen3-VL to 98% held-out accuracy; runs Pricelens, a self-healing AI platform. Works directly with brand "
+        "clients and presents AI results to non-technical teams."
     ),
     "stats": [
         {"label": "B.E. CGPA", "value": "9.03", "suffix": "/10"},
@@ -102,24 +101,23 @@ PROFILE_DATA = {
     "skills": {
         "languages": ["Python", "SQL"],
         "ai_ml": [
-            "PyTorch", "TensorFlow", "scikit-learn", "Hugging Face", "LangChain",
-            "LangGraph", "CrewAI", "Pandas", "NumPy", "NLP", "Computer Vision"
+            "PyTorch", "TensorFlow", "scikit-learn", "Hugging Face", "LangChain", "LangGraph", "LlamaIndex", "CrewAI",
+            "Pandas", "NumPy", "NLP", "Computer Vision"
         ],
         "generative_ai": [
-            "LLMs", "RAG (Retrieval-Augmented Generation)", "Embeddings", "Vector Search",
-            "Agentic AI", "Multi-Agent Systems", "MCP (Model Context Protocol)",
-            "LLM & VLM Fine-Tuning (LoRA, QLoRA)", "Prompt Engineering", "LLM Evaluation",
-            "Guardrails", "OpenAI API"
+            "LLMs", "RAG (Retrieval-Augmented Generation)", "Agentic AI", "Multi-Agent Systems", "MCP (Model Context Protocol)",
+            "Text-to-SQL", "Function/Tool Calling", "Structured Outputs", "Prompt Engineering", "Context Engineering", "Guardrails",
+            "LLM Evaluation", "LLM & VLM Fine-Tuning (LoRA, QLoRA)", "Quantization (4-bit, int8)", "LLM Inference (vLLM, Ollama)"
         ],
         "cloud_mlops": [
-            "AWS (Bedrock, SageMaker, EC2, S3)", "GCP", "Docker", "CI/CD (GitHub Actions)",
-            "Apache Airflow", "FastAPI (REST APIs)", "Microservices"
+            "AWS (Bedrock, SageMaker, EC2, S3)", "GCP", "Azure", "Docker", "CI/CD (GitHub Actions)",
+            "Apache Airflow", "FastAPI (REST APIs)", "LangSmith", "Microservices"
         ],
         "databases": [
-            "ClickHouse", "MongoDB", "MySQL", "Pinecone", "Qdrant", "Redis"
+            "ClickHouse", "MongoDB", "MySQL", "Redis", "Qdrant", "Pinecone", "FAISS"
         ],
         "tools": [
-            "Ollama", "N8N", "ComfyUI", "Git", "Web Scraping", "Rapid Prototyping"
+            "Claude Code", "OpenAI API", "Google Gemini", "N8N", "ComfyUI", "Git", "Web Scraping"
         ]
     },
     "experience": [
@@ -130,12 +128,15 @@ PROFILE_DATA = {
             "period": "Jul 2025 – Present",
             "is_current": True,
             "highlights": [
-                "Fine-tuned a vision-language model (Qwen3-VL) with QLoRA on ~340K products (1M+ images) for apparel and footwear attribute classification, reaching 98% accuracy on a held-out evaluation set, and integrated it into the ETL labeling workflow.",
-                "Built and deployed an MCP-powered LLM analytics agent, integrating the fashion-analytics data layer through an MCP server so business stakeholders can query datasets in natural language.",
-                "Migrated data workflows from MongoDB to ClickHouse, cutting analytical query time from ~6–7 s to ~1–2 s.",
-                "Automated large-scale web scraping and ETL pipelines covering 230 brands (130 apparel, 70 footwear, 30 marketplace) across structured and unstructured data."
+                "Built TrendGPT, a LangGraph text-to-SQL agent that answers brands' plain-English questions on ClickHouse data. It routes intents, self-corrects failed SQL and runs fully local on Qwen3-30B, keeping client data in-house.",
+                "Evaluated TrendGPT for production: 67/67 ground-truth checks pass (incl. typos, prompt injection and chat isolation), with a SELECT-only SQL guardrail, grounding checks and LangSmith tracing.",
+                "Built visual product search (image similarity): a photo or text query returns matching styles using FashionSigLIP embeddings, OWLv2 garment detection and Qdrant vector search (HNSW).",
+                "Benchmarked embedding models on 285 labelled matches against 20,700 marketplace listings, the best reaching 88.4% top-1 accuracy, and cut the vector index size by 71% with int8 quantization.",
+                "Built TrendGully's MCP server to make the platform MCP-compatible (FastMCP, JSON-RPC 2.0, Streamable HTTP, JWT auth); its analytics tools connect to Claude and ChatGPT.",
+                "Fine-tuned Qwen3-VL with QLoRA on ~340K products (1M+ images) for apparel and footwear attribute tagging, reaching 98% held-out accuracy, and integrated it into the production ETL labelling workflow.",
+                "Migrated analytics from MongoDB to ClickHouse, cutting query latency from ~6–7 s to ~1–2 s; automated scraping and ETL data pipelines for 230 brands; present AI results to clients and non-technical stakeholders."
             ],
-            "tech_tags": ["Qwen3-VL", "QLoRA", "ClickHouse", "MCP", "ETL", "Web Scraping", "Python"]
+            "tech_tags": ["LangGraph", "Text-to-SQL", "MCP", "FastMCP", "Qdrant", "Qwen3-VL", "QLoRA", "ClickHouse", "ETL", "Python"]
         },
         {
             "company": "Ellucian",
@@ -144,9 +145,9 @@ PROFILE_DATA = {
             "period": "Jan 2025 – Apr 2025",
             "is_current": False,
             "highlights": [
-                "Built an AI-driven cloud cost optimization dashboard on AWS SageMaker with predictive analytics, reducing costs by 20% and improving utilization by 15%.",
-                "Designed a multi-agent recommendation system integrating multiple AWS services for resource optimization.",
-                "Fine-tuned an LLM-based code generation system that converts natural-language prompts into executable code."
+                "Built a predictive cloud cost dashboard on AWS SageMaker, cutting costs 20% and raising utilization 15%.",
+                "Designed a multi-agent AWS resource-recommendation system.",
+                "Fine-tuned an LLM that turns natural-language prompts into code."
             ],
             "tech_tags": ["AWS SageMaker", "Multi-Agent Systems", "LLM Fine-Tuning", "Predictive Analytics"]
         },
@@ -157,7 +158,7 @@ PROFILE_DATA = {
             "period": "Sep 2024 – Dec 2024",
             "is_current": False,
             "highlights": [
-                "Built a machine learning rainfall forecasting model on 10+ years of CHIRPS climate data for climate-pattern analysis.",
+                "Built a machine learning rainfall-forecasting model on 10+ years of geospatial CHIRPS climate data.",
                 "Developed preprocessing pipelines for large-scale environmental and geospatial datasets."
             ],
             "tech_tags": ["Climate Data", "Data Science", "Python", "Predictive Modeling", "Geospatial Data"]
@@ -217,14 +218,15 @@ PROFILE_DATA = {
     ],
     # Skill groups exactly as on the resume.
     "skill_groups": [
-        {"name": "Generative AI", "items": ["LLMs", "RAG", "Embeddings", "Vector Search", "Agentic AI", "Multi-Agent Systems",
-                                            "MCP (Model Context Protocol)", "Prompt Engineering", "LLM Evaluation", "Guardrails", "OpenAI API"]},
-        {"name": "Fine-Tuning & ML", "items": ["LLM & VLM Fine-Tuning (LoRA, QLoRA)", "Machine Learning", "Deep Learning", "NLP", "Computer Vision"]},
-        {"name": "Frameworks", "items": ["LangChain", "LangGraph", "CrewAI", "Hugging Face", "PyTorch", "TensorFlow", "scikit-learn", "Pandas", "NumPy"]},
-        {"name": "Backend & Deployment", "items": ["Python", "SQL", "FastAPI (REST APIs)", "Microservices", "Docker", "CI/CD (GitHub Actions)",
-                                                   "Apache Airflow", "Git", "Rapid Prototyping"]},
-        {"name": "Cloud & Data", "items": ["AWS (Bedrock, SageMaker, EC2, S3)", "GCP", "Qdrant", "Pinecone", "Redis", "ClickHouse", "MongoDB",
-                                           "MySQL", "Ollama", "N8N", "ComfyUI", "Web Scraping"]},
+        {"name": "Generative AI", "items": ["LLMs", "RAG", "Agentic AI", "AI Agents", "Multi-Agent Systems", "Model Context Protocol (MCP)", "Text-to-SQL"]},
+        {"name": "LLM Engineering", "items": ["Prompt Engineering", "Context Engineering", "Function/Tool Calling", "Structured Outputs", "Guardrails"]},
+        {"name": "Model Optimization", "items": ["LLM Inference (vLLM, Ollama)", "Quantization (4-bit, int8)", "Fine-Tuning (LoRA, QLoRA, PEFT)"]},
+        {"name": "LLMOps & MLOps", "items": ["LLM Evaluation", "Model Deployment", "Monitoring", "Observability", "LangSmith", "CI/CD (GitHub Actions)", "Docker", "Git"]},
+        {"name": "Machine Learning", "items": ["Deep Learning", "NLP", "Computer Vision", "Transformers", "PyTorch", "TensorFlow", "Hugging Face"]},
+        {"name": "Search & Vector DBs", "items": ["Embeddings", "Vector Search", "Semantic Search", "Image Similarity", "FAISS", "Qdrant", "Pinecone"]},
+        {"name": "Frameworks", "items": ["LangChain", "LangGraph", "LlamaIndex", "CrewAI", "FastAPI", "scikit-learn", "Pandas", "NumPy"]},
+        {"name": "Languages & Data", "items": ["Python", "SQL", "REST APIs", "ETL Data Pipelines", "Web Scraping", "Airflow", "ClickHouse", "MongoDB", "MySQL", "Redis"]},
+        {"name": "Cloud & AI Tools", "items": ["AWS (Bedrock, SageMaker, EC2, S3)", "GCP", "Azure", "OpenAI API", "Google Gemini", "Claude Code", "N8N", "ComfyUI"]},
     ],
     # Self-assessed levels (carried over from the portfolio's original toolkit section).
     "skill_levels": [
@@ -240,28 +242,28 @@ PROFILE_DATA = {
     "projects": [
         {
             "id": "full-stack-ai-automation",
-            "title": "Full Stack AI Automation",
+            "title": "Pricelens: Self-Healing AI Automation Platform",
             "status": "live",
             "badge": "LIVE",
             "category": "Data & MLOps",
             "period": "Live now",
-            "tagline": "Airflow · ClickHouse · Ollama · FastAPI · React",
-            "summary": "A gadget price and demand tracker: nightly scrapers, a labelling pipeline and a public website, all running end to end.",
+            "tagline": "Airflow · ClickHouse · Claude Code · FastAPI · MCP · Azure",
+            "summary": "A gadget price and demand tracker that looks after itself: nightly scrapers, local-LLM labelling, an AI agent that fixes broken scrapers, and an MCP server for AI assistants.",
             "description": (
-                "Pricelens tracks phone and laptop prices across brands and countries. Airflow scrapes every brand each night, a "
+                "Pricelens tracks phone and laptop prices across 18 brand stores in 5 countries. Airflow scrapes every store each night, a "
                 "pipeline checks and enriches the data, a local LLM labels every product with its specs, and the finished tables are "
-                "pushed to a small Azure server that serves the website."
+                "pushed to a small Azure server that serves the website and an MCP server."
             ),
             "features": [
-                "Airflow runs one scraper per brand and country every night; each brand's pipeline starts when its data arrives.",
-                "The pipeline validates the data, tracks price changes and flash sales, and judges deals against each product's usual price.",
-                "A local LLM (Ollama, qwen3:8b) labels each product with its specs.",
-                "Finished tables are pushed over HTTPS to ClickHouse on an Azure VM, with checks and retries.",
-                "Pricelens website (FastAPI and React) with a shopper view and a brand demand view.",
+                "50+ event-driven Airflow DAGs: every store is scraped each night, and each brand's pipeline starts when its data arrives.",
+                "A local LLM (Ollama, Qwen3-8B) labels each product with JSON-schema outputs and grounding checks.",
+                "MCP-compatible: a FastMCP server exposes 14 tools (deals, price changes, brand and country comparison), so Claude, ChatGPT and Cursor can query the data directly.",
+                "Agentic AIOps: a 15-minute monitor alerts on Slack and dispatches a Claude Code agent that writes or fixes scrapers; code ships only if automated checks pass (Apple store: 73 SKUs built and verified in 12 minutes).",
+                "A website (FastAPI and React) with a shopper view and a brand demand view, judging every deal against the product's own price history.",
             ],
             "roadmap": [],
-            "tech_stack": ["Airflow", "ClickHouse", "Ollama", "FastAPI", "React", "Docker", "Azure", "Caddy"],
-            "github": "https://github.com/srujansrutha/Full-Stack-AI-Automation",
+            "tech_stack": ["Airflow", "ClickHouse", "Ollama", "Claude Code", "FastAPI", "MCP", "React", "Docker", "Azure", "Caddy"],
+            "github": None,  # private repo; the page hides the GitHub button when this is None
             "demo": "https://52-184-83-238.sslip.io",
         },
         {
@@ -309,25 +311,26 @@ PROFILE_DATA = {
         },
         {
             "id": "wheat-detection",
-            "title": "Global Wheat Detection",
+            "title": "Wheat Advisor (Global Wheat Detection)",
             "status": "local",
             "badge": "COMPUTER VISION",
             "category": "Computer Vision & LLM",
             "period": "Intel AI for Youth",
-            "tagline": "YOLO11 · PyTorch · Qwen2.5 + LoRA",
-            "summary": "YOLO11s at 0.945 mAP@50 (0.890 on unseen farms) + a LoRA-tuned Qwen2.5 crop-advice model.",
+            "tagline": "YOLO11 · LangGraph · Ollama · Streamlit · Docker",
+            "summary": "YOLO11s at 0.949 mAP@50 (0.896 on unseen farms), plus a LangGraph agent that writes checked field reports.",
             "description": (
-                "YOLO11s fine-tuned on 148K annotations (3.4K images, 7 farms) and evaluated on held-out farms, paired with a "
-                "LoRA fine-tuned Qwen2.5-3B-Instruct that gives crop-quality and fertilizer advice."
+                "YOLO11s trained on 148K+ wheat-head annotations and tested on farms it never saw, paired with a LangGraph "
+                "field-report agent: a rules engine decides, a local LLM writes, and plain code checks the result."
             ),
             "features": [
-                "0.945 mAP@50 in-domain and 0.890 on held-out farms.",
-                "Source-disjoint train/val/OOD split; traced a 0.15 mAP@50-95 domain-shift gap to object scale and density.",
-                "LoRA fine-tuned Qwen2.5-3B-Instruct for crop-quality and fertilizer advice.",
-                "Served through a FastAPI inference endpoint.",
+                "0.949 mAP@50, and 0.896 on farms held out of training.",
+                "Adding diverse farms lifted mAP@50 on other countries' farms from 0.509 to 0.729.",
+                "The report validator blocks invented numbers, doses and links, with one retry and a rule-based fallback.",
+                "Streamlit app that counts wheat heads and writes field reports; runs with Docker.",
+                "116 automated tests run in CI on GitHub Actions.",
             ],
             "roadmap": [],
-            "tech_stack": ["YOLO11", "PyTorch", "Ultralytics", "Qwen2.5", "LoRA/PEFT", "FastAPI"],
+            "tech_stack": ["YOLO11", "PyTorch", "Ultralytics", "LangGraph", "Ollama", "Streamlit", "Docker", "GitHub Actions"],
             "github": "https://github.com/srujansrutha/GWD-workflow",
             "demo": "https://gwd-workflow-gn6d8fggwmxac4hkj7xmss.streamlit.app/",
         },
@@ -348,7 +351,7 @@ PROFILE_DATA = {
 # ==========================================
 MLOPS_DATA = {
     "meta_description": (
-        "MLOps projects by J Srujan Vishwakarma: VLM fine-tuning pipelines, a ClickHouse data platform, an MCP analytics agent, "
+        "MLOps projects by J Srujan Vishwakarma: VLM fine-tuning pipelines, a ClickHouse data platform, a LangGraph analytics agent, MCP servers, "
         "SageMaker cost optimization, plus CI/CD and Docker-based deployment, mapped across the ML lifecycle."
     ),
     "eyebrow": "MLOps · Production ML",
@@ -463,19 +466,19 @@ MLOPS_DATA = {
         {
             "id": "mcp-analytics-agent",
             "featured": False,
-            "title": "MCP analytics agent",
-            "kicker": "PRODUCTION",
+            "title": "TrendGPT analytics agent and MCP server",
+            "kicker": "LLM AGENTS",
             "org": "TrendGully",
-            "stages": ["deploy", "operate"],
+            "stages": ["evaluate", "deploy", "operate"],
             "summary": (
-                "An MCP server exposes the fashion-analytics data layer to an LLM agent, "
-                "so business stakeholders can query datasets in natural language."
+                "TrendGPT is a LangGraph text-to-SQL agent that answers brands' plain-English questions on ClickHouse data, fully local. "
+                "TrendGully's MCP server connects its analytics tools to Claude and ChatGPT."
             ),
             "bullets": [
-                "Built and deployed for business stakeholders.",
-                "Fashion-analytics data layer integrated through an MCP server.",
+                "67/67 ground-truth checks pass, with a SELECT-only SQL guardrail and LangSmith tracing.",
+                "MCP server built with FastMCP: Streamable HTTP and JWT auth.",
             ],
-            "stack": ["MCP", "LLM agent"],
+            "stack": ["LangGraph", "Qwen3-30B", "ClickHouse", "FastMCP", "LangSmith"],
             "github": None,
         },
         {
@@ -505,11 +508,11 @@ MLOPS_DATA = {
     ],
     "toolkit": [
         {"group": "SHIP", "items": ["Docker", "Docker Compose", "CI/CD (GitHub Actions)", "Git", "FastAPI (REST APIs)", "Microservices"]},
-        {"group": "ORCHESTRATE", "items": ["Apache Airflow", "N8N", "MCP servers"]},
-        {"group": "CLOUD", "items": ["AWS SageMaker", "AWS Bedrock", "EC2", "S3", "GCP"]},
+        {"group": "ORCHESTRATE", "items": ["Apache Airflow", "LangGraph", "N8N", "MCP servers"]},
+        {"group": "CLOUD", "items": ["AWS SageMaker", "AWS Bedrock", "EC2", "S3", "GCP", "Azure"]},
         {"group": "DATA", "items": ["ClickHouse", "MongoDB", "MySQL", "Redis", "Qdrant", "Pinecone"]},
-        {"group": "QUALITY", "items": ["LLM Evaluation", "Guardrails", "Automated tests", "Held-out / OOD splits"]},
-        {"group": "MODELS", "items": ["LoRA / QLoRA", "Hugging Face", "PyTorch", "Ollama"]},
+        {"group": "QUALITY", "items": ["LLM Evaluation", "LangSmith", "Guardrails", "Automated tests", "Held-out / OOD splits"]},
+        {"group": "MODELS", "items": ["LoRA / QLoRA", "Quantization", "vLLM", "Hugging Face", "PyTorch", "Ollama"]},
     ],
 }
 for _stage in MLOPS_DATA["stages"]:
@@ -608,9 +611,20 @@ def _keyword_reply(msg: str) -> str:
     if any(k in msg for k in ["mlops", "ci/cd", "devops", "production ml"]):
         reply = (
             "Srujan's MLOps work spans the whole ML lifecycle: scraping + ETL for 230 brands and a MongoDB to ClickHouse migration "
-            "(queries ~6–7 s to ~1–2 s), Qwen3-VL QLoRA fine-tuning at 98% held-out accuracy, an MCP analytics agent in production, "
+            "(queries ~6–7 s to ~1–2 s), Qwen3-VL QLoRA fine-tuning at 98% held-out accuracy, the TrendGPT agent (67/67 ground-truth checks), "
             "AWS SageMaker cost optimization (-20% cost), and open-source repos with GitHub Actions CI, Docker Compose and automated tests. "
             "See the How I work section on this page for the full breakdown."
+        )
+    elif re.search(r"\bmcp\b|chatgpt|pricelens", msg):
+        reply = (
+            "Srujan builds MCP servers with FastMCP. At TrendGully he built the MCP server that connects its analytics tools to Claude and "
+            "ChatGPT. His own project Pricelens, a self-healing AI platform tracking 18 brand stores in 5 countries, exposes 14 MCP tools."
+        )
+    elif re.search(r"\btrendgpt\b|text.to.sql|image search|visual search|image similarity|qdrant", msg):
+        reply = (
+            "At TrendGully, Srujan built TrendGPT, a LangGraph text-to-SQL agent that runs fully local on Qwen3-30B and passes 67/67 "
+            "ground-truth checks, and visual product search: a photo or text query returns matching styles using FashionSigLIP "
+            "embeddings, OWLv2 garment detection and Qdrant vector search."
         )
     elif re.search(r"\b(hello|hi|hey)\b", msg) or "who are you" in msg:   # whole words: "his" is not "hi"
         reply = (
@@ -628,7 +642,7 @@ def _keyword_reply(msg: str) -> str:
         reply = (
             "At TrendGully (Junior AI Engineer), Srujan fine-tuned Qwen3-VL with QLoRA on ~340K products (1M+ images) for apparel "
             "and footwear attribute classification, reaching 98% accuracy on a held-out set. He also migrated analytics from MongoDB "
-            "to ClickHouse (~6–7 s to ~1–2 s queries) and built an MCP-powered LLM analytics agent."
+            "to ClickHouse (~6–7 s to ~1–2 s queries), and built the TrendGPT analytics agent, visual product search and an MCP server."
         )
     elif any(k in msg for k in ["ellucian", "aws", "cost", "cloud", "sagemaker"]):
         reply = (
@@ -637,16 +651,16 @@ def _keyword_reply(msg: str) -> str:
         )
     elif any(k in msg for k in ["wheat", "yolo", "intel", "hackathon"]):
         reply = (
-            "Srujan built 'Global Wheat Detection' (Intel AI for Youth). He fine-tuned YOLO11s to 0.945 mAP@50 in-domain and 0.890 "
-            "on held-out farms, and LoRA fine-tuned Qwen2.5-3B-Instruct for crop-quality and fertilizer advice, served via FastAPI."
+            "Srujan built Wheat Advisor (Global Wheat Detection, Intel AI for Youth). His YOLO11s detector reaches 0.949 mAP@50 and 0.896 "
+            "on unseen farms, and a LangGraph field-report agent writes reports that a validator checks for invented numbers, doses and links."
         )
     elif any(k in msg for k in ["skills", "python", "tech stack", "tools"]):
         reply = (
             "Srujan's tech stack includes:\n"
             "• Languages: Python, SQL\n"
-            "• AI/ML: PyTorch, TensorFlow, Hugging Face, LangChain, LangGraph, CrewAI, FastAPI\n"
-            "• GenAI: RAG, Agentic AI, Multi-Agent Systems, LoRA/QLoRA fine-tuning, Vector Search, MCP\n"
-            "• Databases & MLOps: ClickHouse, Qdrant, Redis, MongoDB, AWS (SageMaker, Bedrock), Docker, GitHub Actions"
+            "• AI/ML: PyTorch, TensorFlow, Hugging Face, LangChain, LangGraph, LlamaIndex, CrewAI, FastAPI\n"
+            "• GenAI: RAG, Agentic AI, Text-to-SQL, MCP, LoRA/QLoRA fine-tuning, vLLM, Vector Search, LLM Evaluation\n"
+            "• Databases & MLOps: ClickHouse, Qdrant, Redis, MongoDB, AWS (SageMaker, Bedrock), GCP, Azure, Docker, GitHub Actions"
         )
     elif any(k in msg for k in ["cgpa", "college", "education", "cmr", "school", "10th", "12th", "puc"]):
         reply = (
@@ -656,9 +670,9 @@ def _keyword_reply(msg: str) -> str:
         )
     elif any(k in msg for k in ["project", "built", "build"]):
         reply = (
-            "Srujan's projects: Full Stack AI Automation (live now: scrapers, a labelling pipeline and a public price-tracking site), the Agentic ChatBot "
-            "(local-first LangGraph assistant with document and image RAG), and Global Wheat Detection (YOLO11 + an LLM "
-            "crop-advice model). Details and GitHub links are in the Projects section."
+            "Srujan's projects: Pricelens (live now: a self-healing AI platform tracking gadget prices in 5 countries, with an MCP server), the "
+            "Agentic ChatBot (local-first LangGraph assistant with document and image RAG), and Wheat Advisor (YOLO11 + a LangGraph "
+            "field-report agent). Details are in the Projects section."
         )
     elif re.search(r"\b(resume|résumé|cv)\b", msg):
         reply = "You can download Srujan's resume as a PDF here: /resume.pdf (there is also a Download resume button at the top of the page)."
